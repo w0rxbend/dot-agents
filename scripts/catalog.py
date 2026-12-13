@@ -5,18 +5,55 @@ from collections import Counter
 from common import REPO, load_catalog
 
 
+def group_of(item):
+    if 'path' not in item:
+        return 'external'
+    parts = item['path'].split('/')
+    return parts[1] if len(parts) >= 2 and parts[0] == 'skills' else parts[0]
+
+
 def render(repo=REPO):
     entries = load_catalog(repo)['skills']
     counts = Counter(item['distribution'] for item in entries)
-    lines = ['# Skill catalog', '', f"{len(entries)} unique installed skills: {counts['vendored']} included, "
-             f"{counts['external']} external (provider-managed, direct-source, or local-only).", '',
-             'Install IDs keep same-named skills from different collections in separate directories. '
-             'The upstream `name` in each skill remains unchanged.', '',
-             '| Install ID | Skill | Collection | License | Files |',
-             '| --- | --- | --- | --- | --- |']
+    grouped = {}
     for item in entries:
-        files = f"[SKILL.md](../{item['path']}/SKILL.md)" if 'path' in item else '[Provider](providers.md)'
-        lines.append(f"| `{item['id']}` | {item['name']} | {item['collection']} | {item['license']} | {files} |")
+        grouped.setdefault(group_of(item), []).append(item)
+
+    groups = sorted(g for g in grouped if g != 'external')
+    if 'external' in grouped:
+        groups.append('external')
+
+    lines = [
+        '# Skill Catalog',
+        '',
+        f"**{len(entries)} unique skills** — {counts['vendored']} vendored, "
+        f"{counts['external']} external (provider-managed, direct-source, or local-only).",
+        '',
+        'Install IDs keep same-named skills from different collections in separate directories. '
+        'The upstream `name` in each skill remains unchanged.',
+        '',
+        '## Groups',
+        '',
+        '| Group | Skills | Distribution |',
+        '| --- | ---: | --- |',
+    ]
+    for group in groups:
+        items = grouped[group]
+        dist = 'external' if group == 'external' else 'vendored'
+        lines.append(f'| [`{group}`](#{group}) | {len(items)} | {dist} |')
+
+    for group in groups:
+        items = sorted(grouped[group], key=lambda item: item['id'])
+        lines.extend([
+            '',
+            f'## {group}',
+            '',
+            '| Install ID | Skill | Collection | License | Files |',
+            '| --- | --- | --- | --- | --- |',
+        ])
+        for item in items:
+            files = f"[SKILL.md](../{item['path']}/SKILL.md)" if 'path' in item else '[Provider](providers.md)'
+            lines.append(f"| `{item['id']}` | {item['name']} | {item['collection']} | {item['license']} | {files} |")
     return '\n'.join(lines) + '\n'
 
 
