@@ -11,8 +11,10 @@ only `SKILL.md`. Copies are deduplicated only when the skill name and entire fol
 Sources include Addy Osmani's agent-skills, agentic-awesome-skills (formerly antigravity-awesome-skills),
 ai-design-components, claude-code-templates, The Bushido Collective's Han, Caveman, dot-skills,
 Vercel skills, Asyraf Hussin's agent-skills, design-patterns-skill, GoF patterns, Samber's Go skills,
-ZIO skills, scala-zio-skills, Matt Pocock's skills, ciembor's agent-rules-books, and
-dykyi-roman's awesome-claude-code. Codex, Hermes, Claude, and Render system skills are not included.
+ZIO skills, scala-zio-skills, Matt Pocock's skills, ciembor's agent-rules-books,
+dykyi-roman's awesome-claude-code, mmiani's kotlin-kmp-claude-agent-skills,
+Kotlin's kotlin-backend-agent-skills (verified in JetBrains/skills), skydoves'
+compose-performance-skills, and gradle/gradle-skills. Codex, Hermes, Claude, and Render system skills are not included.
 
 Han uses **FSL-1.1-ALv2**, a source-available license with permitted-purpose and competing-use restrictions
 and a future Apache-2.0 grant. Read its included license before reusing those skills commercially.

@@ -353,6 +353,34 @@
       "license_file": "licenses/upstream/sickn33--antigravity-awesome-skills.txt"
     },
     {
+      "id": "auditing-compose-performance",
+      "name": "auditing-compose-performance",
+      "collection": "shared",
+      "source": "skydoves/compose-performance-skills",
+      "license": "Apache-2.0",
+      "sha256": "18c7701e3ad7b6c1b75558ac785274b44098ec247e7ab79979cd8e3d00281176",
+      "local_globs": [
+        "~/.agents/skills/auditing-compose-performance"
+      ],
+      "path": "skills/kotlin/auditing-compose-performance",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/skydoves--compose-performance-skills.txt"
+    },
+    {
+      "id": "avoiding-subcomposition-pitfalls",
+      "name": "avoiding-subcomposition-pitfalls",
+      "collection": "shared",
+      "source": "skydoves/compose-performance-skills",
+      "license": "Apache-2.0",
+      "sha256": "15e9bfc43aeee74e5fa2fb353d6293e7789fa9d363eae46495eb85f51646a4fc",
+      "local_globs": [
+        "~/.agents/skills/avoiding-subcomposition-pitfalls"
+      ],
+      "path": "skills/kotlin/avoiding-subcomposition-pitfalls",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/skydoves--compose-performance-skills.txt"
+    },
+    {
       "id": "aws-ec2",
       "name": "aws-ec2",
       "collection": "shared",
@@ -649,6 +677,20 @@
       "license_file": "licenses/upstream/JuliusBrussee--caveman.txt"
     },
     {
+      "id": "choosing-derivedstateof",
+      "name": "choosing-derivedstateof",
+      "collection": "shared",
+      "source": "skydoves/compose-performance-skills",
+      "license": "Apache-2.0",
+      "sha256": "d88d539414cd3c4bbe204729251f8a19437a944bf9ec72385fe3af8107b6ce2f",
+      "local_globs": [
+        "~/.agents/skills/choosing-derivedstateof"
+      ],
+      "path": "skills/kotlin/choosing-derivedstateof",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/skydoves--compose-performance-skills.txt"
+    },
+    {
       "id": "ci-cd-and-automation",
       "name": "ci-cd-and-automation",
       "collection": "shared",
@@ -775,6 +817,20 @@
       "path": "skills/workflow/code-simplification",
       "distribution": "vendored",
       "license_file": "licenses/upstream/addyosmani--agent-skills.txt"
+    },
+    {
+      "id": "collecting-flows-safely",
+      "name": "collecting-flows-safely",
+      "collection": "shared",
+      "source": "skydoves/compose-performance-skills",
+      "license": "Apache-2.0",
+      "sha256": "93228836ed83450990e99a5e1c264b259fca2612cc015093d586b0546cbbe839",
+      "local_globs": [
+        "~/.agents/skills/collecting-flows-safely"
+      ],
+      "path": "skills/kotlin/collecting-flows-safely",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/skydoves--compose-performance-skills.txt"
     },
     {
       "id": "comment",
@@ -960,6 +1016,20 @@
       "path": "skills/workflow/debugging-and-error-recovery",
       "distribution": "vendored",
       "license_file": "licenses/upstream/addyosmani--agent-skills.txt"
+    },
+    {
+      "id": "deferring-state-reads",
+      "name": "deferring-state-reads",
+      "collection": "shared",
+      "source": "skydoves/compose-performance-skills",
+      "license": "Apache-2.0",
+      "sha256": "0c44ea5093a3e53feef03151986fc58128ed3c526c9dbcfb5d1fc8b7cabcecbd",
+      "local_globs": [
+        "~/.agents/skills/deferring-state-reads"
+      ],
+      "path": "skills/kotlin/deferring-state-reads",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/skydoves--compose-performance-skills.txt"
     },
     {
       "id": "dependency-scanning",
@@ -1188,6 +1258,20 @@
       "license_file": "licenses/upstream/addyosmani--agent-skills.txt"
     },
     {
+      "id": "domain-decomposition-api-design-advisor",
+      "name": "domain-decomposition-api-design-advisor",
+      "collection": "shared",
+      "source": "Kotlin/kotlin-backend-agent-skills",
+      "license": "MIT",
+      "sha256": "afd757267e2dcde64d67f3b002405fd0901bddbec34859819aec65bd84eb5dae",
+      "local_globs": [
+        "~/.agents/skills/domain-decomposition-api-design-advisor"
+      ],
+      "path": "skills/kotlin/domain-decomposition-api-design-advisor",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/Kotlin--kotlin-backend-agent-skills.txt"
+    },
+    {
       "id": "doubt-driven-development",
       "name": "doubt-driven-development",
       "collection": "shared",
@@ -1342,6 +1426,20 @@
       "path": "skills/workflow/error-debugging-error-trace",
       "distribution": "vendored",
       "license_file": "licenses/upstream/sickn33--antigravity-awesome-skills.txt"
+    },
+    {
+      "id": "error-model-validation-architect",
+      "name": "error-model-validation-architect",
+      "collection": "shared",
+      "source": "Kotlin/kotlin-backend-agent-skills",
+      "license": "MIT",
+      "sha256": "ec2f7fe464ee26f685d2bdb4b376ef832a4c978c021080c81d302286459e40de",
+      "local_globs": [
+        "~/.agents/skills/error-model-validation-architect"
+      ],
+      "path": "skills/kotlin/error-model-validation-architect",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/Kotlin--kotlin-backend-agent-skills.txt"
     },
     {
       "id": "fp-async",
@@ -2198,6 +2296,48 @@
       "license_file": "licenses/upstream/samber--cc-skills-golang.txt"
     },
     {
+      "id": "gradle-best-practices",
+      "name": "gradle-best-practices",
+      "collection": "shared",
+      "source": "gradle/gradle-skills",
+      "license": "Apache-2.0",
+      "sha256": "8cbe70d486fa2c23f5b8bd6e17b6c138ec2287f6bd7428d511d21faf5ae393b5",
+      "local_globs": [
+        "~/.agents/skills/gradle-best-practices"
+      ],
+      "path": "skills/kotlin/gradle-best-practices",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/gradle--gradle-skills.txt"
+    },
+    {
+      "id": "gradle-kotlin-dsl-doctor",
+      "name": "gradle-kotlin-dsl-doctor",
+      "collection": "shared",
+      "source": "Kotlin/kotlin-backend-agent-skills",
+      "license": "MIT",
+      "sha256": "3f290ab3b5e6d7d6da1661c390e1ddc29576bd37813f5314b2cf568c032bfadf",
+      "local_globs": [
+        "~/.agents/skills/gradle-kotlin-dsl-doctor"
+      ],
+      "path": "skills/kotlin/gradle-kotlin-dsl-doctor",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/Kotlin--kotlin-backend-agent-skills.txt"
+    },
+    {
+      "id": "gradle-wrapper-upgrade",
+      "name": "gradle-wrapper-upgrade",
+      "collection": "shared",
+      "source": "gradle/gradle-skills",
+      "license": "Apache-2.0",
+      "sha256": "4337c393a830b2e23102d37d08baa38a625af3ace0b41631b77d19a8d833c457",
+      "local_globs": [
+        "~/.agents/skills/gradle-wrapper-upgrade"
+      ],
+      "path": "skills/kotlin/gradle-wrapper-upgrade",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/gradle--gradle-skills.txt"
+    },
+    {
       "id": "grafana-dashboards",
       "name": "grafana-dashboards",
       "collection": "shared",
@@ -2524,6 +2664,20 @@
       "license_file": "licenses/upstream/sickn33--antigravity-awesome-skills.txt"
     },
     {
+      "id": "kotlin-build-kmp-gradle-governance",
+      "name": "kotlin-build-kmp-gradle-governance",
+      "collection": "shared",
+      "source": "mmiani/kotlin-kmp-claude-agent-skills",
+      "license": "Apache-2.0",
+      "sha256": "7359c43e3937ab04a624ed1113fdadaf5d3a4d79ba4365afafa3c19db584ef1a",
+      "local_globs": [
+        "~/.agents/skills/kotlin-build-kmp-gradle-governance"
+      ],
+      "path": "skills/kotlin/kotlin-build-kmp-gradle-governance",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/mmiani--kotlin-kmp-claude-agent-skills.txt"
+    },
+    {
       "id": "kotlin-coroutines",
       "name": "kotlin-coroutines",
       "collection": "shared",
@@ -2536,6 +2690,20 @@
       "path": "skills/languages/kotlin-coroutines",
       "distribution": "vendored",
       "license_file": "licenses/upstream/thebushidocollective--han.txt"
+    },
+    {
+      "id": "kotlin-data-kmp-data-layer",
+      "name": "kotlin-data-kmp-data-layer",
+      "collection": "shared",
+      "source": "mmiani/kotlin-kmp-claude-agent-skills",
+      "license": "Apache-2.0",
+      "sha256": "06753f15401be55424408f2cc04fc438ca6d871625d17f2d2abc170ee03dff0b",
+      "local_globs": [
+        "~/.agents/skills/kotlin-data-kmp-data-layer"
+      ],
+      "path": "skills/kotlin/kotlin-data-kmp-data-layer",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/mmiani--kotlin-kmp-claude-agent-skills.txt"
     },
     {
       "id": "kotlin-dsl-patterns",
@@ -2552,6 +2720,48 @@
       "license_file": "licenses/upstream/thebushidocollective--han.txt"
     },
     {
+      "id": "kotlin-idiomatic-refactorer-spring-aware",
+      "name": "kotlin-idiomatic-refactorer-spring-aware",
+      "collection": "shared",
+      "source": "Kotlin/kotlin-backend-agent-skills",
+      "license": "MIT",
+      "sha256": "d326bc849d6189950c9e477fafaf3b88183bd604117e271a7010cdba25b3db54",
+      "local_globs": [
+        "~/.agents/skills/kotlin-idiomatic-refactorer-spring-aware"
+      ],
+      "path": "skills/kotlin/kotlin-idiomatic-refactorer-spring-aware",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/Kotlin--kotlin-backend-agent-skills.txt"
+    },
+    {
+      "id": "kotlin-kmp-code-review",
+      "name": "kotlin-kmp-code-review",
+      "collection": "shared",
+      "source": "mmiani/kotlin-kmp-claude-agent-skills",
+      "license": "Apache-2.0",
+      "sha256": "7f497f7c1a0043b58304a99f5e8df78b9a8668a8f5db6c6d88214256cbf23c0e",
+      "local_globs": [
+        "~/.agents/skills/kotlin-kmp-code-review"
+      ],
+      "path": "skills/kotlin/kotlin-kmp-code-review",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/mmiani--kotlin-kmp-claude-agent-skills.txt"
+    },
+    {
+      "id": "kotlin-kmp-refactor-safety",
+      "name": "kotlin-kmp-refactor-safety",
+      "collection": "shared",
+      "source": "mmiani/kotlin-kmp-claude-agent-skills",
+      "license": "Apache-2.0",
+      "sha256": "f35af06e9d3eaa62e56f45a27479585699d22e90d5885d340b514f15b9510500",
+      "local_globs": [
+        "~/.agents/skills/kotlin-kmp-refactor-safety"
+      ],
+      "path": "skills/kotlin/kotlin-kmp-refactor-safety",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/mmiani--kotlin-kmp-claude-agent-skills.txt"
+    },
+    {
       "id": "kotlin-null-safety",
       "name": "kotlin-null-safety",
       "collection": "shared",
@@ -2564,6 +2774,90 @@
       "path": "skills/languages/kotlin-null-safety",
       "distribution": "vendored",
       "license_file": "licenses/upstream/thebushidocollective--han.txt"
+    },
+    {
+      "id": "kotlin-platform-kmp-bridges",
+      "name": "kotlin-platform-kmp-bridges",
+      "collection": "shared",
+      "source": "mmiani/kotlin-kmp-claude-agent-skills",
+      "license": "Apache-2.0",
+      "sha256": "0e00c8eb4a44df74a006b30b3e3aabcc576aeb3a65e8eaba0933931483fc98f1",
+      "local_globs": [
+        "~/.agents/skills/kotlin-platform-kmp-bridges"
+      ],
+      "path": "skills/kotlin/kotlin-platform-kmp-bridges",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/mmiani--kotlin-kmp-claude-agent-skills.txt"
+    },
+    {
+      "id": "kotlin-project-architecture-review",
+      "name": "kotlin-project-architecture-review",
+      "collection": "shared",
+      "source": "mmiani/kotlin-kmp-claude-agent-skills",
+      "license": "Apache-2.0",
+      "sha256": "268e457f741cf85a6f8b4b457b9375bf89114859318386c8ab6bfb5211260e4c",
+      "local_globs": [
+        "~/.agents/skills/kotlin-project-architecture-review"
+      ],
+      "path": "skills/kotlin/kotlin-project-architecture-review",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/mmiani--kotlin-kmp-claude-agent-skills.txt"
+    },
+    {
+      "id": "kotlin-project-modularization",
+      "name": "kotlin-project-modularization",
+      "collection": "shared",
+      "source": "mmiani/kotlin-kmp-claude-agent-skills",
+      "license": "Apache-2.0",
+      "sha256": "c5d5605dc93d222116243767377767568b78c4d2cdbc2926e552970e8a9565f2",
+      "local_globs": [
+        "~/.agents/skills/kotlin-project-modularization"
+      ],
+      "path": "skills/kotlin/kotlin-project-modularization",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/mmiani--kotlin-kmp-claude-agent-skills.txt"
+    },
+    {
+      "id": "kotlin-project-state-management",
+      "name": "kotlin-project-state-management",
+      "collection": "shared",
+      "source": "mmiani/kotlin-kmp-claude-agent-skills",
+      "license": "Apache-2.0",
+      "sha256": "0879300beafae06f9fadd354e159ea36efc1582f6b95a126e72b61517afbb0fd",
+      "local_globs": [
+        "~/.agents/skills/kotlin-project-state-management"
+      ],
+      "path": "skills/kotlin/kotlin-project-state-management",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/mmiani--kotlin-kmp-claude-agent-skills.txt"
+    },
+    {
+      "id": "kotlin-testing-kmp",
+      "name": "kotlin-testing-kmp",
+      "collection": "shared",
+      "source": "mmiani/kotlin-kmp-claude-agent-skills",
+      "license": "Apache-2.0",
+      "sha256": "6145d73e1b042482d8e06874d212bed2a22e4ac9af4a4927a521760172e12d70",
+      "local_globs": [
+        "~/.agents/skills/kotlin-testing-kmp"
+      ],
+      "path": "skills/kotlin/kotlin-testing-kmp",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/mmiani--kotlin-kmp-claude-agent-skills.txt"
+    },
+    {
+      "id": "kotlin-ui-compose-multiplatform",
+      "name": "kotlin-ui-compose-multiplatform",
+      "collection": "shared",
+      "source": "mmiani/kotlin-kmp-claude-agent-skills",
+      "license": "Apache-2.0",
+      "sha256": "aac02f29367a285fdf849cdc09d8309b9a2cf84eb17e301069eb4ff0a0325294",
+      "local_globs": [
+        "~/.agents/skills/kotlin-ui-compose-multiplatform"
+      ],
+      "path": "skills/kotlin/kotlin-ui-compose-multiplatform",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/mmiani--kotlin-kmp-claude-agent-skills.txt"
     },
     {
       "id": "kubernetes-hardening",
@@ -3467,6 +3761,34 @@
       "license_file": "licenses/upstream/ancoleman--ai-design-components.txt"
     },
     {
+      "id": "optimizing-lazy-layouts",
+      "name": "optimizing-lazy-layouts",
+      "collection": "shared",
+      "source": "skydoves/compose-performance-skills",
+      "license": "Apache-2.0",
+      "sha256": "f5c0c6dc3b6dd1845c43245dccf299955c9ee0a92f987319eb35139d0207b7df",
+      "local_globs": [
+        "~/.agents/skills/optimizing-lazy-layouts"
+      ],
+      "path": "skills/kotlin/optimizing-lazy-layouts",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/skydoves--compose-performance-skills.txt"
+    },
+    {
+      "id": "ordering-modifier-chains",
+      "name": "ordering-modifier-chains",
+      "collection": "shared",
+      "source": "skydoves/compose-performance-skills",
+      "license": "Apache-2.0",
+      "sha256": "f7adf127f17d020d1d0a4610198899c194dac5d8d049f9b5a28f4ea25185b62e",
+      "local_globs": [
+        "~/.agents/skills/ordering-modifier-chains"
+      ],
+      "path": "skills/kotlin/ordering-modifier-chains",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/skydoves--compose-performance-skills.txt"
+    },
+    {
       "id": "parametric-cad-validation",
       "name": "parametric-cad-validation",
       "collection": "shared",
@@ -3480,6 +3802,20 @@
       "path": "skills/domain/parametric-cad-validation",
       "distribution": "vendored",
       "license_file": "skills/domain/parametric-cad-validation/LICENSE"
+    },
+    {
+      "id": "performance-concurrency-advisor",
+      "name": "performance-concurrency-advisor",
+      "collection": "shared",
+      "source": "Kotlin/kotlin-backend-agent-skills",
+      "license": "MIT",
+      "sha256": "b3827d2c000312cad5990cb0ba75f761ee7db607f5e30cbdb13ed46066a7d2d2",
+      "local_globs": [
+        "~/.agents/skills/performance-concurrency-advisor"
+      ],
+      "path": "skills/kotlin/performance-concurrency-advisor",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/Kotlin--kotlin-backend-agent-skills.txt"
     },
     {
       "id": "performance-engineering",
@@ -4312,6 +4648,20 @@
       "license_file": "skills/backend/stability-patterns/LICENSE"
     },
     {
+      "id": "stabilizing-compose-types",
+      "name": "stabilizing-compose-types",
+      "collection": "shared",
+      "source": "skydoves/compose-performance-skills",
+      "license": "Apache-2.0",
+      "sha256": "fa441b4e7a4ee7eb668acbe1f32e26cfd42a1aa91e3ebb3bb578432daa694ccf",
+      "local_globs": [
+        "~/.agents/skills/stabilizing-compose-types"
+      ],
+      "path": "skills/kotlin/stabilizing-compose-types",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/skydoves--compose-performance-skills.txt"
+    },
+    {
       "id": "strategic-ddd",
       "name": "strategic-ddd",
       "collection": "shared",
@@ -4386,6 +4736,20 @@
       "license_file": "licenses/upstream/addyosmani--agent-skills.txt"
     },
     {
+      "id": "test-suite-builder",
+      "name": "test-suite-builder",
+      "collection": "shared",
+      "source": "Kotlin/kotlin-backend-agent-skills",
+      "license": "MIT",
+      "sha256": "97cf9dd2f70d1d16c1b43e8661134a90d64ee487d410e50a26eed2d17b362e4a",
+      "local_globs": [
+        "~/.agents/skills/test-suite-builder"
+      ],
+      "path": "skills/kotlin/test-suite-builder",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/Kotlin--kotlin-backend-agent-skills.txt"
+    },
+    {
       "id": "testing-strategies",
       "name": "testing-strategies",
       "collection": "shared",
@@ -4458,6 +4822,20 @@
       "license_file": "licenses/upstream/JuliusBrussee--caveman.txt"
     },
     {
+      "id": "understanding-stability-inference",
+      "name": "understanding-stability-inference",
+      "collection": "shared",
+      "source": "skydoves/compose-performance-skills",
+      "license": "Apache-2.0",
+      "sha256": "ea82f290a890603fc6ea126b4c15502fee9300d7635cd8b499688fd07f6bc05c",
+      "local_globs": [
+        "~/.agents/skills/understanding-stability-inference"
+      ],
+      "path": "skills/kotlin/understanding-stability-inference",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/skydoves--compose-performance-skills.txt"
+    },
+    {
       "id": "using-agent-skills",
       "name": "using-agent-skills",
       "collection": "shared",
@@ -4484,6 +4862,20 @@
       "path": "skills/data/using-document-databases",
       "distribution": "vendored",
       "license_file": "licenses/upstream/ancoleman--ai-design-components.txt"
+    },
+    {
+      "id": "using-efficient-effects",
+      "name": "using-efficient-effects",
+      "collection": "shared",
+      "source": "skydoves/compose-performance-skills",
+      "license": "Apache-2.0",
+      "sha256": "4a2d8885fce0af403b1c49c5009e63bcda786bccd7c7fb2efe35b03d98bba67c",
+      "local_globs": [
+        "~/.agents/skills/using-efficient-effects"
+      ],
+      "path": "skills/kotlin/using-efficient-effects",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/skydoves--compose-performance-skills.txt"
     },
     {
       "id": "using-graph-databases",
@@ -4526,6 +4918,20 @@
       "path": "skills/data/using-relational-databases",
       "distribution": "vendored",
       "license_file": "licenses/upstream/ancoleman--ai-design-components.txt"
+    },
+    {
+      "id": "using-strong-skipping-correctly",
+      "name": "using-strong-skipping-correctly",
+      "collection": "shared",
+      "source": "skydoves/compose-performance-skills",
+      "license": "Apache-2.0",
+      "sha256": "8d6545c57d27a8f5a7d615640988f35dd193ab4dc3d9e8ed129565a4943625a4",
+      "local_globs": [
+        "~/.agents/skills/using-strong-skipping-correctly"
+      ],
+      "path": "skills/kotlin/using-strong-skipping-correctly",
+      "distribution": "vendored",
+      "license_file": "licenses/upstream/skydoves--compose-performance-skills.txt"
     },
     {
       "id": "using-timeseries-databases",

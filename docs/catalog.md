@@ -1,6 +1,6 @@
 # Skill catalog
 
-355 unique installed skills: 353 included, 2 external (provider-managed, direct-source, or local-only).
+384 unique installed skills: 382 included, 2 external (provider-managed, direct-source, or local-only).
 
 Install IDs keep same-named skills from different collections in separate directories. The upstream `name` in each skill remains unchanged.
 
@@ -31,6 +31,8 @@ Install IDs keep same-named skills from different collections in separate direct
 | `astro` | astro | shared | MIT | [SKILL.md](../skills/frontend/astro/SKILL.md) |
 | `audit-logging` | audit-logging | shared | MIT | [SKILL.md](../skills/security/audit-logging/SKILL.md) |
 | `audit-skills` | audit-skills | shared | MIT | [SKILL.md](../skills/security/audit-skills/SKILL.md) |
+| `auditing-compose-performance` | auditing-compose-performance | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/auditing-compose-performance/SKILL.md) |
+| `avoiding-subcomposition-pitfalls` | avoiding-subcomposition-pitfalls | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/avoiding-subcomposition-pitfalls/SKILL.md) |
 | `aws-ec2` | aws-ec2 | shared | MIT | [SKILL.md](../skills/platforms/aws-ec2/SKILL.md) |
 | `aws-iam` | aws-iam | shared | MIT | [SKILL.md](../skills/platforms/aws-iam/SKILL.md) |
 | `aws-rds` | aws-rds | shared | MIT | [SKILL.md](../skills/platforms/aws-rds/SKILL.md) |
@@ -52,6 +54,7 @@ Install IDs keep same-named skills from different collections in separate direct
 | `caveman-help` | caveman-help | shared | Apache-2.0 | [SKILL.md](../skills/voice/caveman-help/SKILL.md) |
 | `caveman-review` | caveman-review | shared | Apache-2.0 | [SKILL.md](../skills/voice/caveman-review/SKILL.md) |
 | `caveman-stats` | caveman-stats | shared | Apache-2.0 | [SKILL.md](../skills/voice/caveman-stats/SKILL.md) |
+| `choosing-derivedstateof` | choosing-derivedstateof | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/choosing-derivedstateof/SKILL.md) |
 | `ci-cd-and-automation` | ci-cd-and-automation | shared | MIT | [SKILL.md](../skills/workflow/ci-cd-and-automation/SKILL.md) |
 | `clean-code-guard` | clean-code-guard | shared | MIT | [SKILL.md](../skills/workflow/clean-code-guard/SKILL.md) |
 | `code-audit` | code-audit | shared | MIT | [SKILL.md](../skills/security/code-audit/SKILL.md) |
@@ -61,6 +64,7 @@ Install IDs keep same-named skills from different collections in separate direct
 | `code-review` | code-review | shared | FSL-1.1-ALv2 | [SKILL.md](../skills/workflow/code-review/SKILL.md) |
 | `code-review-and-quality` | code-review-and-quality | shared | MIT | [SKILL.md](../skills/workflow/code-review-and-quality/SKILL.md) |
 | `code-simplification` | code-simplification | shared | MIT | [SKILL.md](../skills/workflow/code-simplification/SKILL.md) |
+| `collecting-flows-safely` | collecting-flows-safely | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/collecting-flows-safely/SKILL.md) |
 | `comment` | comment | shared | FSL-1.1-ALv2 | [SKILL.md](../skills/workflow/comment/SKILL.md) |
 | `compatibility-ports` | compatibility-ports | shared | MIT | [SKILL.md](../skills/domain/compatibility-ports/SKILL.md) |
 | `constraint-driven-development` | constraint-driven-development | shared | MIT | [SKILL.md](../skills/workflow/constraint-driven-development/SKILL.md) |
@@ -74,6 +78,7 @@ Install IDs keep same-named skills from different collections in separate direct
 | `datadog` | datadog | shared | MIT | [SKILL.md](../skills/platforms/datadog/SKILL.md) |
 | `datadog-automation` | datadog-automation | shared | MIT | [SKILL.md](../skills/platforms/datadog-automation/SKILL.md) |
 | `debugging-and-error-recovery` | debugging-and-error-recovery | shared | MIT | [SKILL.md](../skills/workflow/debugging-and-error-recovery/SKILL.md) |
+| `deferring-state-reads` | deferring-state-reads | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/deferring-state-reads/SKILL.md) |
 | `dependency-scanning` | dependency-scanning | shared | MIT | [SKILL.md](../skills/security/dependency-scanning/SKILL.md) |
 | `dependency-upgrade` | dependency-upgrade | shared | MIT | [SKILL.md](../skills/backend/dependency-upgrade/SKILL.md) |
 | `deploying-applications` | deploying-applications | shared | MIT | [SKILL.md](../skills/platforms/deploying-applications/SKILL.md) |
@@ -90,6 +95,7 @@ Install IDs keep same-named skills from different collections in separate direct
 | `docker-compose-production` | docker-compose-production | shared | FSL-1.1-ALv2 | [SKILL.md](../skills/platforms/docker-compose-production/SKILL.md) |
 | `dockerfile-optimise` | dockerfile-optimise | shared | MIT | [SKILL.md](../skills/platforms/dockerfile-optimise/SKILL.md) |
 | `documentation-and-adrs` | documentation-and-adrs | shared | MIT | [SKILL.md](../skills/workflow/documentation-and-adrs/SKILL.md) |
+| `domain-decomposition-api-design-advisor` | domain-decomposition-api-design-advisor | shared | MIT | [SKILL.md](../skills/kotlin/domain-decomposition-api-design-advisor/SKILL.md) |
 | `doubt-driven-development` | doubt-driven-development | shared | MIT | [SKILL.md](../skills/workflow/doubt-driven-development/SKILL.md) |
 | `effect-concurrency` | effect-concurrency | shared | FSL-1.1-ALv2 | [SKILL.md](../skills/languages/effect-concurrency/SKILL.md) |
 | `effect-core-patterns` | effect-core-patterns | shared | FSL-1.1-ALv2 | [SKILL.md](../skills/languages/effect-core-patterns/SKILL.md) |
@@ -101,6 +107,7 @@ Install IDs keep same-named skills from different collections in separate direct
 | `elixir-project-workflow` | elixir-project-workflow | shared | MIT | [SKILL.md](../skills/languages/elixir-project-workflow/SKILL.md) |
 | `embedded-device-protocols` | embedded-device-protocols | shared | MIT | [SKILL.md](../skills/domain/embedded-device-protocols/SKILL.md) |
 | `error-debugging-error-trace` | error-debugging-error-trace | shared | MIT | [SKILL.md](../skills/workflow/error-debugging-error-trace/SKILL.md) |
+| `error-model-validation-architect` | error-model-validation-architect | shared | MIT | [SKILL.md](../skills/kotlin/error-model-validation-architect/SKILL.md) |
 | `fp-async` | fp-async | shared | MIT | [SKILL.md](../skills/languages/fp-async/SKILL.md) |
 | `fp-backend` | fp-backend | shared | MIT | [SKILL.md](../skills/languages/fp-backend/SKILL.md) |
 | `fp-data-transforms` | fp-data-transforms | shared | MIT | [SKILL.md](../skills/languages/fp-data-transforms/SKILL.md) |
@@ -162,6 +169,9 @@ Install IDs keep same-named skills from different collections in separate direct
 | `golang-troubleshooting` | golang-troubleshooting | shared | MIT | [SKILL.md](../skills/go/golang-troubleshooting/SKILL.md) |
 | `golang-uber-dig` | golang-uber-dig | shared | MIT | [SKILL.md](../skills/go/golang-uber-dig/SKILL.md) |
 | `golang-uber-fx` | golang-uber-fx | shared | MIT | [SKILL.md](../skills/go/golang-uber-fx/SKILL.md) |
+| `gradle-best-practices` | gradle-best-practices | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/gradle-best-practices/SKILL.md) |
+| `gradle-kotlin-dsl-doctor` | gradle-kotlin-dsl-doctor | shared | MIT | [SKILL.md](../skills/kotlin/gradle-kotlin-dsl-doctor/SKILL.md) |
+| `gradle-wrapper-upgrade` | gradle-wrapper-upgrade | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/gradle-wrapper-upgrade/SKILL.md) |
 | `grafana-dashboards` | grafana-dashboards | shared | MIT | [SKILL.md](../skills/platforms/grafana-dashboards/SKILL.md) |
 | `grasp-knowledge` | grasp-knowledge | shared | MIT | [SKILL.md](../skills/architecture/grasp-knowledge/SKILL.md) |
 | `guiding-users` | guiding-users | shared | MIT | [SKILL.md](../skills/frontend/guiding-users/SKILL.md) |
@@ -185,9 +195,20 @@ Install IDs keep same-named skills from different collections in separate direct
 | `java-generics` | java-generics | shared | FSL-1.1-ALv2 | [SKILL.md](../skills/languages/java-generics/SKILL.md) |
 | `java-streams-api` | java-streams-api | shared | FSL-1.1-ALv2 | [SKILL.md](../skills/languages/java-streams-api/SKILL.md) |
 | `javascript-pro` | javascript-pro | shared | MIT | [SKILL.md](../skills/frontend/javascript-pro/SKILL.md) |
+| `kotlin-build-kmp-gradle-governance` | kotlin-build-kmp-gradle-governance | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/kotlin-build-kmp-gradle-governance/SKILL.md) |
 | `kotlin-coroutines` | kotlin-coroutines | shared | FSL-1.1-ALv2 | [SKILL.md](../skills/languages/kotlin-coroutines/SKILL.md) |
+| `kotlin-data-kmp-data-layer` | kotlin-data-kmp-data-layer | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/kotlin-data-kmp-data-layer/SKILL.md) |
 | `kotlin-dsl-patterns` | kotlin-dsl-patterns | shared | FSL-1.1-ALv2 | [SKILL.md](../skills/languages/kotlin-dsl-patterns/SKILL.md) |
+| `kotlin-idiomatic-refactorer-spring-aware` | kotlin-idiomatic-refactorer-spring-aware | shared | MIT | [SKILL.md](../skills/kotlin/kotlin-idiomatic-refactorer-spring-aware/SKILL.md) |
+| `kotlin-kmp-code-review` | kotlin-kmp-code-review | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/kotlin-kmp-code-review/SKILL.md) |
+| `kotlin-kmp-refactor-safety` | kotlin-kmp-refactor-safety | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/kotlin-kmp-refactor-safety/SKILL.md) |
 | `kotlin-null-safety` | kotlin-null-safety | shared | FSL-1.1-ALv2 | [SKILL.md](../skills/languages/kotlin-null-safety/SKILL.md) |
+| `kotlin-platform-kmp-bridges` | kotlin-platform-kmp-bridges | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/kotlin-platform-kmp-bridges/SKILL.md) |
+| `kotlin-project-architecture-review` | kotlin-project-architecture-review | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/kotlin-project-architecture-review/SKILL.md) |
+| `kotlin-project-modularization` | kotlin-project-modularization | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/kotlin-project-modularization/SKILL.md) |
+| `kotlin-project-state-management` | kotlin-project-state-management | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/kotlin-project-state-management/SKILL.md) |
+| `kotlin-testing-kmp` | kotlin-testing-kmp | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/kotlin-testing-kmp/SKILL.md) |
+| `kotlin-ui-compose-multiplatform` | kotlin-ui-compose-multiplatform | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/kotlin-ui-compose-multiplatform/SKILL.md) |
 | `kubernetes-hardening` | kubernetes-hardening | shared | MIT | [SKILL.md](../skills/security/kubernetes-hardening/SKILL.md) |
 | `lean-build` | lean-build | shared | Apache-2.0 | [SKILL.md](../skills/workflow/lean-build/SKILL.md) |
 | `legacy-seams` | legacy-seams | shared | MIT | [SKILL.md](../skills/workflow/legacy-seams/SKILL.md) |
@@ -249,7 +270,10 @@ Install IDs keep same-named skills from different collections in separate direct
 | `observability-and-instrumentation` | observability-and-instrumentation | shared | MIT | [SKILL.md](../skills/ops/observability-and-instrumentation/SKILL.md) |
 | `observability-cloud-planning` | observability-cloud-planning | shared | MIT | [SKILL.md](../skills/ops/observability-cloud-planning/SKILL.md) |
 | `operating-kubernetes` | operating-kubernetes | shared | MIT | [SKILL.md](../skills/platforms/operating-kubernetes/SKILL.md) |
+| `optimizing-lazy-layouts` | optimizing-lazy-layouts | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/optimizing-lazy-layouts/SKILL.md) |
+| `ordering-modifier-chains` | ordering-modifier-chains | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/ordering-modifier-chains/SKILL.md) |
 | `parametric-cad-validation` | parametric-cad-validation | shared | MIT | [SKILL.md](../skills/domain/parametric-cad-validation/SKILL.md) |
+| `performance-concurrency-advisor` | performance-concurrency-advisor | shared | MIT | [SKILL.md](../skills/kotlin/performance-concurrency-advisor/SKILL.md) |
 | `performance-engineering` | performance-engineering | shared | MIT | [SKILL.md](../skills/ops/performance-engineering/SKILL.md) |
 | `performance-optimization` | performance-optimization | shared | MIT | [SKILL.md](../skills/ops/performance-optimization/SKILL.md) |
 | `pixijs-application` | pixijs-application | shared | MIT | [SKILL.md](../skills/pixi/pixijs-application/SKILL.md) |
@@ -307,21 +331,26 @@ Install IDs keep same-named skills from different collections in separate direct
 | `source-driven-development` | source-driven-development | shared | MIT | [SKILL.md](../skills/workflow/source-driven-development/SKILL.md) |
 | `spec-driven-development` | spec-driven-development | shared | MIT | [SKILL.md](../skills/workflow/spec-driven-development/SKILL.md) |
 | `stability-patterns` | stability-patterns | shared | MIT | [SKILL.md](../skills/backend/stability-patterns/SKILL.md) |
+| `stabilizing-compose-types` | stabilizing-compose-types | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/stabilizing-compose-types/SKILL.md) |
 | `strategic-ddd` | strategic-ddd | shared | MIT | [SKILL.md](../skills/architecture/strategic-ddd/SKILL.md) |
 | `streaming-integrations` | streaming-integrations | shared | MIT | [SKILL.md](../skills/domain/streaming-integrations/SKILL.md) |
 | `surgical-patch` | surgical-patch | shared | Apache-2.0 | [SKILL.md](../skills/workflow/surgical-patch/SKILL.md) |
 | `teach-me` | teach-me | shared | MIT | [SKILL.md](../skills/workflow/teach-me/SKILL.md) |
 | `test-driven-development` | test-driven-development | shared | MIT | [SKILL.md](../skills/workflow/test-driven-development/SKILL.md) |
+| `test-suite-builder` | test-suite-builder | shared | MIT | [SKILL.md](../skills/kotlin/test-suite-builder/SKILL.md) |
 | `testing-strategies` | testing-strategies | shared | MIT | [SKILL.md](../skills/workflow/testing-strategies/SKILL.md) |
 | `theming-components` | theming-components | shared | MIT | [SKILL.md](../skills/frontend/theming-components/SKILL.md) |
 | `tui-design-systems` | tui-design-systems | shared | MIT | [SKILL.md](../skills/frontend/tui-design-systems/SKILL.md) |
 | `typescript-project-contracts` | typescript-project-contracts | shared | MIT | [SKILL.md](../skills/domain/typescript-project-contracts/SKILL.md) |
 | `ultracave` | ultracave | shared | Apache-2.0 | [SKILL.md](../skills/voice/ultracave/SKILL.md) |
+| `understanding-stability-inference` | understanding-stability-inference | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/understanding-stability-inference/SKILL.md) |
 | `using-agent-skills` | using-agent-skills | shared | MIT | [SKILL.md](../skills/workflow/using-agent-skills/SKILL.md) |
 | `using-document-databases` | using-document-databases | shared | MIT | [SKILL.md](../skills/data/using-document-databases/SKILL.md) |
+| `using-efficient-effects` | using-efficient-effects | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/using-efficient-effects/SKILL.md) |
 | `using-graph-databases` | using-graph-databases | shared | MIT | [SKILL.md](../skills/data/using-graph-databases/SKILL.md) |
 | `using-message-queues` | using-message-queues | shared | MIT | [SKILL.md](../skills/data/using-message-queues/SKILL.md) |
 | `using-relational-databases` | using-relational-databases | shared | MIT | [SKILL.md](../skills/data/using-relational-databases/SKILL.md) |
+| `using-strong-skipping-correctly` | using-strong-skipping-correctly | shared | Apache-2.0 | [SKILL.md](../skills/kotlin/using-strong-skipping-correctly/SKILL.md) |
 | `using-timeseries-databases` | using-timeseries-databases | shared | MIT | [SKILL.md](../skills/data/using-timeseries-databases/SKILL.md) |
 | `using-vector-databases` | using-vector-databases | shared | MIT | [SKILL.md](../skills/data/using-vector-databases/SKILL.md) |
 | `verify-and-stop` | verify-and-stop | shared | Apache-2.0 | [SKILL.md](../skills/workflow/verify-and-stop/SKILL.md) |

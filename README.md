@@ -69,7 +69,7 @@ The shared text is [`instructions/VOICE.md`](instructions/VOICE.md).
 
 ## 📚 Skills
 
-353 skills live under [`skills/`](skills). Two more stay off Git and are linked only with `--include-local`. The full table is [`docs/catalog.md`](docs/catalog.md).
+382 skills live under [`skills/`](skills). Two more stay off Git and are linked only with `--include-local`. The full table is [`docs/catalog.md`](docs/catalog.md).
 
 | | Group | What is in it |
 | --- | --- | --- |
@@ -87,6 +87,7 @@ The shared text is [`instructions/VOICE.md`](instructions/VOICE.md).
 | 🐹 | [`go`](skills/go) | Go modules, layout, CI, libraries. 46 skills. |
 | ☕ | [`scala`](skills/scala) | Scala collections, types, functional patterns. 9 skills. |
 | 🧱 | [`mill`](skills/mill) | Mill builds, including VirtusLab Scala Stack. 14 skills. |
+| 🟣 | [`kotlin`](skills/kotlin) | Kotlin Multiplatform, Compose Multiplatform/performance, JetBrains Kotlin, and Gradle. 29 skills. |
 | 🔤 | [`languages`](skills/languages) | Java, Kotlin, Python, Lua, Nim, Rust, Effect, fp-ts, and more. 44 skills. |
 | 🏠 | [`domain`](skills/domain) | worxbend repo context and project-specific skills. 15 skills. |
 | 🧑 | [`mattpocock`](skills/mattpocock) | Adapted Matt Pocock skills. 29 skills. |

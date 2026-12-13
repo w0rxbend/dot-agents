@@ -36,6 +36,8 @@
     ~/.agents/skills/astro: skills/frontend/astro
     ~/.agents/skills/audit-logging: skills/security/audit-logging
     ~/.agents/skills/audit-skills: skills/security/audit-skills
+    ~/.agents/skills/auditing-compose-performance: skills/kotlin/auditing-compose-performance
+    ~/.agents/skills/avoiding-subcomposition-pitfalls: skills/kotlin/avoiding-subcomposition-pitfalls
     ~/.agents/skills/aws-ec2: skills/platforms/aws-ec2
     ~/.agents/skills/aws-iam: skills/platforms/aws-iam
     ~/.agents/skills/aws-rds: skills/platforms/aws-rds
@@ -57,6 +59,7 @@
     ~/.agents/skills/caveman-help: skills/voice/caveman-help
     ~/.agents/skills/caveman-review: skills/voice/caveman-review
     ~/.agents/skills/caveman-stats: skills/voice/caveman-stats
+    ~/.agents/skills/choosing-derivedstateof: skills/kotlin/choosing-derivedstateof
     ~/.agents/skills/ci-cd-and-automation: skills/workflow/ci-cd-and-automation
     ~/.agents/skills/clean-code-guard: skills/workflow/clean-code-guard
     ~/.agents/skills/code-audit: skills/security/code-audit
@@ -66,6 +69,7 @@
     ~/.agents/skills/code-review: skills/workflow/code-review
     ~/.agents/skills/code-review-and-quality: skills/workflow/code-review-and-quality
     ~/.agents/skills/code-simplification: skills/workflow/code-simplification
+    ~/.agents/skills/collecting-flows-safely: skills/kotlin/collecting-flows-safely
     ~/.agents/skills/comment: skills/workflow/comment
     ~/.agents/skills/compatibility-ports: skills/domain/compatibility-ports
     ~/.agents/skills/constraint-driven-development: skills/workflow/constraint-driven-development
@@ -79,6 +83,7 @@
     ~/.agents/skills/datadog: skills/platforms/datadog
     ~/.agents/skills/datadog-automation: skills/platforms/datadog-automation
     ~/.agents/skills/debugging-and-error-recovery: skills/workflow/debugging-and-error-recovery
+    ~/.agents/skills/deferring-state-reads: skills/kotlin/deferring-state-reads
     ~/.agents/skills/dependency-scanning: skills/security/dependency-scanning
     ~/.agents/skills/dependency-upgrade: skills/backend/dependency-upgrade
     ~/.agents/skills/deploying-applications: skills/platforms/deploying-applications
@@ -94,6 +99,7 @@
     ~/.agents/skills/docker-compose-production: skills/platforms/docker-compose-production
     ~/.agents/skills/dockerfile-optimise: skills/platforms/dockerfile-optimise
     ~/.agents/skills/documentation-and-adrs: skills/workflow/documentation-and-adrs
+    ~/.agents/skills/domain-decomposition-api-design-advisor: skills/kotlin/domain-decomposition-api-design-advisor
     ~/.agents/skills/doubt-driven-development: skills/workflow/doubt-driven-development
     ~/.agents/skills/effect-concurrency: skills/languages/effect-concurrency
     ~/.agents/skills/effect-core-patterns: skills/languages/effect-core-patterns
@@ -105,6 +111,7 @@
     ~/.agents/skills/elixir-project-workflow: skills/languages/elixir-project-workflow
     ~/.agents/skills/embedded-device-protocols: skills/domain/embedded-device-protocols
     ~/.agents/skills/error-debugging-error-trace: skills/workflow/error-debugging-error-trace
+    ~/.agents/skills/error-model-validation-architect: skills/kotlin/error-model-validation-architect
     ~/.agents/skills/fp-async: skills/languages/fp-async
     ~/.agents/skills/fp-backend: skills/languages/fp-backend
     ~/.agents/skills/fp-data-transforms: skills/languages/fp-data-transforms
@@ -166,6 +173,9 @@
     ~/.agents/skills/golang-troubleshooting: skills/go/golang-troubleshooting
     ~/.agents/skills/golang-uber-dig: skills/go/golang-uber-dig
     ~/.agents/skills/golang-uber-fx: skills/go/golang-uber-fx
+    ~/.agents/skills/gradle-best-practices: skills/kotlin/gradle-best-practices
+    ~/.agents/skills/gradle-kotlin-dsl-doctor: skills/kotlin/gradle-kotlin-dsl-doctor
+    ~/.agents/skills/gradle-wrapper-upgrade: skills/kotlin/gradle-wrapper-upgrade
     ~/.agents/skills/grafana-dashboards: skills/platforms/grafana-dashboards
     ~/.agents/skills/grasp-knowledge: skills/architecture/grasp-knowledge
     ~/.agents/skills/guiding-users: skills/frontend/guiding-users
@@ -189,9 +199,20 @@
     ~/.agents/skills/java-generics: skills/languages/java-generics
     ~/.agents/skills/java-streams-api: skills/languages/java-streams-api
     ~/.agents/skills/javascript-pro: skills/frontend/javascript-pro
+    ~/.agents/skills/kotlin-build-kmp-gradle-governance: skills/kotlin/kotlin-build-kmp-gradle-governance
     ~/.agents/skills/kotlin-coroutines: skills/languages/kotlin-coroutines
+    ~/.agents/skills/kotlin-data-kmp-data-layer: skills/kotlin/kotlin-data-kmp-data-layer
     ~/.agents/skills/kotlin-dsl-patterns: skills/languages/kotlin-dsl-patterns
+    ~/.agents/skills/kotlin-idiomatic-refactorer-spring-aware: skills/kotlin/kotlin-idiomatic-refactorer-spring-aware
+    ~/.agents/skills/kotlin-kmp-code-review: skills/kotlin/kotlin-kmp-code-review
+    ~/.agents/skills/kotlin-kmp-refactor-safety: skills/kotlin/kotlin-kmp-refactor-safety
     ~/.agents/skills/kotlin-null-safety: skills/languages/kotlin-null-safety
+    ~/.agents/skills/kotlin-platform-kmp-bridges: skills/kotlin/kotlin-platform-kmp-bridges
+    ~/.agents/skills/kotlin-project-architecture-review: skills/kotlin/kotlin-project-architecture-review
+    ~/.agents/skills/kotlin-project-modularization: skills/kotlin/kotlin-project-modularization
+    ~/.agents/skills/kotlin-project-state-management: skills/kotlin/kotlin-project-state-management
+    ~/.agents/skills/kotlin-testing-kmp: skills/kotlin/kotlin-testing-kmp
+    ~/.agents/skills/kotlin-ui-compose-multiplatform: skills/kotlin/kotlin-ui-compose-multiplatform
     ~/.agents/skills/kubernetes-hardening: skills/security/kubernetes-hardening
     ~/.agents/skills/lean-build: skills/workflow/lean-build
     ~/.agents/skills/legacy-seams: skills/workflow/legacy-seams
@@ -224,7 +245,10 @@
     ~/.agents/skills/observability-and-instrumentation: skills/ops/observability-and-instrumentation
     ~/.agents/skills/observability-cloud-planning: skills/ops/observability-cloud-planning
     ~/.agents/skills/operating-kubernetes: skills/platforms/operating-kubernetes
+    ~/.agents/skills/optimizing-lazy-layouts: skills/kotlin/optimizing-lazy-layouts
+    ~/.agents/skills/ordering-modifier-chains: skills/kotlin/ordering-modifier-chains
     ~/.agents/skills/parametric-cad-validation: skills/domain/parametric-cad-validation
+    ~/.agents/skills/performance-concurrency-advisor: skills/kotlin/performance-concurrency-advisor
     ~/.agents/skills/performance-engineering: skills/ops/performance-engineering
     ~/.agents/skills/performance-optimization: skills/ops/performance-optimization
     ~/.agents/skills/pixijs-application: skills/pixi/pixijs-application
@@ -282,21 +306,26 @@
     ~/.agents/skills/source-driven-development: skills/workflow/source-driven-development
     ~/.agents/skills/spec-driven-development: skills/workflow/spec-driven-development
     ~/.agents/skills/stability-patterns: skills/backend/stability-patterns
+    ~/.agents/skills/stabilizing-compose-types: skills/kotlin/stabilizing-compose-types
     ~/.agents/skills/strategic-ddd: skills/architecture/strategic-ddd
     ~/.agents/skills/streaming-integrations: skills/domain/streaming-integrations
     ~/.agents/skills/surgical-patch: skills/workflow/surgical-patch
     ~/.agents/skills/teach-me: skills/workflow/teach-me
     ~/.agents/skills/test-driven-development: skills/workflow/test-driven-development
+    ~/.agents/skills/test-suite-builder: skills/kotlin/test-suite-builder
     ~/.agents/skills/testing-strategies: skills/workflow/testing-strategies
     ~/.agents/skills/theming-components: skills/frontend/theming-components
     ~/.agents/skills/tui-design-systems: skills/frontend/tui-design-systems
     ~/.agents/skills/typescript-project-contracts: skills/domain/typescript-project-contracts
     ~/.agents/skills/ultracave: skills/voice/ultracave
+    ~/.agents/skills/understanding-stability-inference: skills/kotlin/understanding-stability-inference
     ~/.agents/skills/using-agent-skills: skills/workflow/using-agent-skills
     ~/.agents/skills/using-document-databases: skills/data/using-document-databases
+    ~/.agents/skills/using-efficient-effects: skills/kotlin/using-efficient-effects
     ~/.agents/skills/using-graph-databases: skills/data/using-graph-databases
     ~/.agents/skills/using-message-queues: skills/data/using-message-queues
     ~/.agents/skills/using-relational-databases: skills/data/using-relational-databases
+    ~/.agents/skills/using-strong-skipping-correctly: skills/kotlin/using-strong-skipping-correctly
     ~/.agents/skills/using-timeseries-databases: skills/data/using-timeseries-databases
     ~/.agents/skills/using-vector-databases: skills/data/using-vector-databases
     ~/.agents/skills/verify-and-stop: skills/workflow/verify-and-stop
@@ -360,6 +389,8 @@
     ~/.claude/skills/astro: skills/frontend/astro
     ~/.claude/skills/audit-logging: skills/security/audit-logging
     ~/.claude/skills/audit-skills: skills/security/audit-skills
+    ~/.claude/skills/auditing-compose-performance: skills/kotlin/auditing-compose-performance
+    ~/.claude/skills/avoiding-subcomposition-pitfalls: skills/kotlin/avoiding-subcomposition-pitfalls
     ~/.claude/skills/aws-ec2: skills/platforms/aws-ec2
     ~/.claude/skills/aws-iam: skills/platforms/aws-iam
     ~/.claude/skills/aws-rds: skills/platforms/aws-rds
@@ -381,6 +412,7 @@
     ~/.claude/skills/caveman-help: skills/voice/caveman-help
     ~/.claude/skills/caveman-review: skills/voice/caveman-review
     ~/.claude/skills/caveman-stats: skills/voice/caveman-stats
+    ~/.claude/skills/choosing-derivedstateof: skills/kotlin/choosing-derivedstateof
     ~/.claude/skills/ci-cd-and-automation: skills/workflow/ci-cd-and-automation
     ~/.claude/skills/clean-code-guard: skills/workflow/clean-code-guard
     ~/.claude/skills/code-audit: skills/security/code-audit
@@ -390,6 +422,7 @@
     ~/.claude/skills/code-review: skills/workflow/code-review
     ~/.claude/skills/code-review-and-quality: skills/workflow/code-review-and-quality
     ~/.claude/skills/code-simplification: skills/workflow/code-simplification
+    ~/.claude/skills/collecting-flows-safely: skills/kotlin/collecting-flows-safely
     ~/.claude/skills/comment: skills/workflow/comment
     ~/.claude/skills/compatibility-ports: skills/domain/compatibility-ports
     ~/.claude/skills/constraint-driven-development: skills/workflow/constraint-driven-development
@@ -403,6 +436,7 @@
     ~/.claude/skills/datadog: skills/platforms/datadog
     ~/.claude/skills/datadog-automation: skills/platforms/datadog-automation
     ~/.claude/skills/debugging-and-error-recovery: skills/workflow/debugging-and-error-recovery
+    ~/.claude/skills/deferring-state-reads: skills/kotlin/deferring-state-reads
     ~/.claude/skills/dependency-scanning: skills/security/dependency-scanning
     ~/.claude/skills/dependency-upgrade: skills/backend/dependency-upgrade
     ~/.claude/skills/deploying-applications: skills/platforms/deploying-applications
@@ -418,6 +452,7 @@
     ~/.claude/skills/docker-compose-production: skills/platforms/docker-compose-production
     ~/.claude/skills/dockerfile-optimise: skills/platforms/dockerfile-optimise
     ~/.claude/skills/documentation-and-adrs: skills/workflow/documentation-and-adrs
+    ~/.claude/skills/domain-decomposition-api-design-advisor: skills/kotlin/domain-decomposition-api-design-advisor
     ~/.claude/skills/doubt-driven-development: skills/workflow/doubt-driven-development
     ~/.claude/skills/effect-concurrency: skills/languages/effect-concurrency
     ~/.claude/skills/effect-core-patterns: skills/languages/effect-core-patterns
@@ -429,6 +464,7 @@
     ~/.claude/skills/elixir-project-workflow: skills/languages/elixir-project-workflow
     ~/.claude/skills/embedded-device-protocols: skills/domain/embedded-device-protocols
     ~/.claude/skills/error-debugging-error-trace: skills/workflow/error-debugging-error-trace
+    ~/.claude/skills/error-model-validation-architect: skills/kotlin/error-model-validation-architect
     ~/.claude/skills/fp-async: skills/languages/fp-async
     ~/.claude/skills/fp-backend: skills/languages/fp-backend
     ~/.claude/skills/fp-data-transforms: skills/languages/fp-data-transforms
@@ -490,6 +526,9 @@
     ~/.claude/skills/golang-troubleshooting: skills/go/golang-troubleshooting
     ~/.claude/skills/golang-uber-dig: skills/go/golang-uber-dig
     ~/.claude/skills/golang-uber-fx: skills/go/golang-uber-fx
+    ~/.claude/skills/gradle-best-practices: skills/kotlin/gradle-best-practices
+    ~/.claude/skills/gradle-kotlin-dsl-doctor: skills/kotlin/gradle-kotlin-dsl-doctor
+    ~/.claude/skills/gradle-wrapper-upgrade: skills/kotlin/gradle-wrapper-upgrade
     ~/.claude/skills/grafana-dashboards: skills/platforms/grafana-dashboards
     ~/.claude/skills/grasp-knowledge: skills/architecture/grasp-knowledge
     ~/.claude/skills/guiding-users: skills/frontend/guiding-users
@@ -513,9 +552,20 @@
     ~/.claude/skills/java-generics: skills/languages/java-generics
     ~/.claude/skills/java-streams-api: skills/languages/java-streams-api
     ~/.claude/skills/javascript-pro: skills/frontend/javascript-pro
+    ~/.claude/skills/kotlin-build-kmp-gradle-governance: skills/kotlin/kotlin-build-kmp-gradle-governance
     ~/.claude/skills/kotlin-coroutines: skills/languages/kotlin-coroutines
+    ~/.claude/skills/kotlin-data-kmp-data-layer: skills/kotlin/kotlin-data-kmp-data-layer
     ~/.claude/skills/kotlin-dsl-patterns: skills/languages/kotlin-dsl-patterns
+    ~/.claude/skills/kotlin-idiomatic-refactorer-spring-aware: skills/kotlin/kotlin-idiomatic-refactorer-spring-aware
+    ~/.claude/skills/kotlin-kmp-code-review: skills/kotlin/kotlin-kmp-code-review
+    ~/.claude/skills/kotlin-kmp-refactor-safety: skills/kotlin/kotlin-kmp-refactor-safety
     ~/.claude/skills/kotlin-null-safety: skills/languages/kotlin-null-safety
+    ~/.claude/skills/kotlin-platform-kmp-bridges: skills/kotlin/kotlin-platform-kmp-bridges
+    ~/.claude/skills/kotlin-project-architecture-review: skills/kotlin/kotlin-project-architecture-review
+    ~/.claude/skills/kotlin-project-modularization: skills/kotlin/kotlin-project-modularization
+    ~/.claude/skills/kotlin-project-state-management: skills/kotlin/kotlin-project-state-management
+    ~/.claude/skills/kotlin-testing-kmp: skills/kotlin/kotlin-testing-kmp
+    ~/.claude/skills/kotlin-ui-compose-multiplatform: skills/kotlin/kotlin-ui-compose-multiplatform
     ~/.claude/skills/kubernetes-hardening: skills/security/kubernetes-hardening
     ~/.claude/skills/lean-build: skills/workflow/lean-build
     ~/.claude/skills/legacy-seams: skills/workflow/legacy-seams
@@ -577,7 +627,10 @@
     ~/.claude/skills/observability-and-instrumentation: skills/ops/observability-and-instrumentation
     ~/.claude/skills/observability-cloud-planning: skills/ops/observability-cloud-planning
     ~/.claude/skills/operating-kubernetes: skills/platforms/operating-kubernetes
+    ~/.claude/skills/optimizing-lazy-layouts: skills/kotlin/optimizing-lazy-layouts
+    ~/.claude/skills/ordering-modifier-chains: skills/kotlin/ordering-modifier-chains
     ~/.claude/skills/parametric-cad-validation: skills/domain/parametric-cad-validation
+    ~/.claude/skills/performance-concurrency-advisor: skills/kotlin/performance-concurrency-advisor
     ~/.claude/skills/performance-engineering: skills/ops/performance-engineering
     ~/.claude/skills/performance-optimization: skills/ops/performance-optimization
     ~/.claude/skills/pixijs-application: skills/pixi/pixijs-application
@@ -635,21 +688,26 @@
     ~/.claude/skills/source-driven-development: skills/workflow/source-driven-development
     ~/.claude/skills/spec-driven-development: skills/workflow/spec-driven-development
     ~/.claude/skills/stability-patterns: skills/backend/stability-patterns
+    ~/.claude/skills/stabilizing-compose-types: skills/kotlin/stabilizing-compose-types
     ~/.claude/skills/strategic-ddd: skills/architecture/strategic-ddd
     ~/.claude/skills/streaming-integrations: skills/domain/streaming-integrations
     ~/.claude/skills/surgical-patch: skills/workflow/surgical-patch
     ~/.claude/skills/teach-me: skills/workflow/teach-me
     ~/.claude/skills/test-driven-development: skills/workflow/test-driven-development
+    ~/.claude/skills/test-suite-builder: skills/kotlin/test-suite-builder
     ~/.claude/skills/testing-strategies: skills/workflow/testing-strategies
     ~/.claude/skills/theming-components: skills/frontend/theming-components
     ~/.claude/skills/tui-design-systems: skills/frontend/tui-design-systems
     ~/.claude/skills/typescript-project-contracts: skills/domain/typescript-project-contracts
     ~/.claude/skills/ultracave: skills/voice/ultracave
+    ~/.claude/skills/understanding-stability-inference: skills/kotlin/understanding-stability-inference
     ~/.claude/skills/using-agent-skills: skills/workflow/using-agent-skills
     ~/.claude/skills/using-document-databases: skills/data/using-document-databases
+    ~/.claude/skills/using-efficient-effects: skills/kotlin/using-efficient-effects
     ~/.claude/skills/using-graph-databases: skills/data/using-graph-databases
     ~/.claude/skills/using-message-queues: skills/data/using-message-queues
     ~/.claude/skills/using-relational-databases: skills/data/using-relational-databases
+    ~/.claude/skills/using-strong-skipping-correctly: skills/kotlin/using-strong-skipping-correctly
     ~/.claude/skills/using-timeseries-databases: skills/data/using-timeseries-databases
     ~/.claude/skills/using-vector-databases: skills/data/using-vector-databases
     ~/.claude/skills/verify-and-stop: skills/workflow/verify-and-stop
@@ -763,6 +821,12 @@
     ~/.codex/skills/audit-skills:
       path: skills/security/audit-skills
       if: test -d "$HOME/.codex"
+    ~/.codex/skills/auditing-compose-performance:
+      path: skills/kotlin/auditing-compose-performance
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/avoiding-subcomposition-pitfalls:
+      path: skills/kotlin/avoiding-subcomposition-pitfalls
+      if: test -d "$HOME/.codex"
     ~/.codex/skills/aws-ec2:
       path: skills/platforms/aws-ec2
       if: test -d "$HOME/.codex"
@@ -826,6 +890,9 @@
     ~/.codex/skills/caveman-stats:
       path: skills/voice/caveman-stats
       if: test -d "$HOME/.codex"
+    ~/.codex/skills/choosing-derivedstateof:
+      path: skills/kotlin/choosing-derivedstateof
+      if: test -d "$HOME/.codex"
     ~/.codex/skills/ci-cd-and-automation:
       path: skills/workflow/ci-cd-and-automation
       if: test -d "$HOME/.codex"
@@ -852,6 +919,9 @@
       if: test -d "$HOME/.codex"
     ~/.codex/skills/code-simplification:
       path: skills/workflow/code-simplification
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/collecting-flows-safely:
+      path: skills/kotlin/collecting-flows-safely
       if: test -d "$HOME/.codex"
     ~/.codex/skills/comment:
       path: skills/workflow/comment
@@ -891,6 +961,9 @@
       if: test -d "$HOME/.codex"
     ~/.codex/skills/debugging-and-error-recovery:
       path: skills/workflow/debugging-and-error-recovery
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/deferring-state-reads:
+      path: skills/kotlin/deferring-state-reads
       if: test -d "$HOME/.codex"
     ~/.codex/skills/dependency-scanning:
       path: skills/security/dependency-scanning
@@ -937,6 +1010,9 @@
     ~/.codex/skills/documentation-and-adrs:
       path: skills/workflow/documentation-and-adrs
       if: test -d "$HOME/.codex"
+    ~/.codex/skills/domain-decomposition-api-design-advisor:
+      path: skills/kotlin/domain-decomposition-api-design-advisor
+      if: test -d "$HOME/.codex"
     ~/.codex/skills/doubt-driven-development:
       path: skills/workflow/doubt-driven-development
       if: test -d "$HOME/.codex"
@@ -969,6 +1045,9 @@
       if: test -d "$HOME/.codex"
     ~/.codex/skills/error-debugging-error-trace:
       path: skills/workflow/error-debugging-error-trace
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/error-model-validation-architect:
+      path: skills/kotlin/error-model-validation-architect
       if: test -d "$HOME/.codex"
     ~/.codex/skills/fp-async:
       path: skills/languages/fp-async
@@ -1153,6 +1232,15 @@
     ~/.codex/skills/golang-uber-fx:
       path: skills/go/golang-uber-fx
       if: test -d "$HOME/.codex"
+    ~/.codex/skills/gradle-best-practices:
+      path: skills/kotlin/gradle-best-practices
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/gradle-kotlin-dsl-doctor:
+      path: skills/kotlin/gradle-kotlin-dsl-doctor
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/gradle-wrapper-upgrade:
+      path: skills/kotlin/gradle-wrapper-upgrade
+      if: test -d "$HOME/.codex"
     ~/.codex/skills/grafana-dashboards:
       path: skills/platforms/grafana-dashboards
       if: test -d "$HOME/.codex"
@@ -1222,14 +1310,47 @@
     ~/.codex/skills/javascript-pro:
       path: skills/frontend/javascript-pro
       if: test -d "$HOME/.codex"
+    ~/.codex/skills/kotlin-build-kmp-gradle-governance:
+      path: skills/kotlin/kotlin-build-kmp-gradle-governance
+      if: test -d "$HOME/.codex"
     ~/.codex/skills/kotlin-coroutines:
       path: skills/languages/kotlin-coroutines
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/kotlin-data-kmp-data-layer:
+      path: skills/kotlin/kotlin-data-kmp-data-layer
       if: test -d "$HOME/.codex"
     ~/.codex/skills/kotlin-dsl-patterns:
       path: skills/languages/kotlin-dsl-patterns
       if: test -d "$HOME/.codex"
+    ~/.codex/skills/kotlin-idiomatic-refactorer-spring-aware:
+      path: skills/kotlin/kotlin-idiomatic-refactorer-spring-aware
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/kotlin-kmp-code-review:
+      path: skills/kotlin/kotlin-kmp-code-review
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/kotlin-kmp-refactor-safety:
+      path: skills/kotlin/kotlin-kmp-refactor-safety
+      if: test -d "$HOME/.codex"
     ~/.codex/skills/kotlin-null-safety:
       path: skills/languages/kotlin-null-safety
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/kotlin-platform-kmp-bridges:
+      path: skills/kotlin/kotlin-platform-kmp-bridges
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/kotlin-project-architecture-review:
+      path: skills/kotlin/kotlin-project-architecture-review
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/kotlin-project-modularization:
+      path: skills/kotlin/kotlin-project-modularization
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/kotlin-project-state-management:
+      path: skills/kotlin/kotlin-project-state-management
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/kotlin-testing-kmp:
+      path: skills/kotlin/kotlin-testing-kmp
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/kotlin-ui-compose-multiplatform:
+      path: skills/kotlin/kotlin-ui-compose-multiplatform
       if: test -d "$HOME/.codex"
     ~/.codex/skills/kubernetes-hardening:
       path: skills/security/kubernetes-hardening
@@ -1414,8 +1535,17 @@
     ~/.codex/skills/operating-kubernetes:
       path: skills/platforms/operating-kubernetes
       if: test -d "$HOME/.codex"
+    ~/.codex/skills/optimizing-lazy-layouts:
+      path: skills/kotlin/optimizing-lazy-layouts
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/ordering-modifier-chains:
+      path: skills/kotlin/ordering-modifier-chains
+      if: test -d "$HOME/.codex"
     ~/.codex/skills/parametric-cad-validation:
       path: skills/domain/parametric-cad-validation
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/performance-concurrency-advisor:
+      path: skills/kotlin/performance-concurrency-advisor
       if: test -d "$HOME/.codex"
     ~/.codex/skills/performance-engineering:
       path: skills/ops/performance-engineering
@@ -1588,6 +1718,9 @@
     ~/.codex/skills/stability-patterns:
       path: skills/backend/stability-patterns
       if: test -d "$HOME/.codex"
+    ~/.codex/skills/stabilizing-compose-types:
+      path: skills/kotlin/stabilizing-compose-types
+      if: test -d "$HOME/.codex"
     ~/.codex/skills/strategic-ddd:
       path: skills/architecture/strategic-ddd
       if: test -d "$HOME/.codex"
@@ -1602,6 +1735,9 @@
       if: test -d "$HOME/.codex"
     ~/.codex/skills/test-driven-development:
       path: skills/workflow/test-driven-development
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/test-suite-builder:
+      path: skills/kotlin/test-suite-builder
       if: test -d "$HOME/.codex"
     ~/.codex/skills/testing-strategies:
       path: skills/workflow/testing-strategies
@@ -1618,11 +1754,17 @@
     ~/.codex/skills/ultracave:
       path: skills/voice/ultracave
       if: test -d "$HOME/.codex"
+    ~/.codex/skills/understanding-stability-inference:
+      path: skills/kotlin/understanding-stability-inference
+      if: test -d "$HOME/.codex"
     ~/.codex/skills/using-agent-skills:
       path: skills/workflow/using-agent-skills
       if: test -d "$HOME/.codex"
     ~/.codex/skills/using-document-databases:
       path: skills/data/using-document-databases
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/using-efficient-effects:
+      path: skills/kotlin/using-efficient-effects
       if: test -d "$HOME/.codex"
     ~/.codex/skills/using-graph-databases:
       path: skills/data/using-graph-databases
@@ -1632,6 +1774,9 @@
       if: test -d "$HOME/.codex"
     ~/.codex/skills/using-relational-databases:
       path: skills/data/using-relational-databases
+      if: test -d "$HOME/.codex"
+    ~/.codex/skills/using-strong-skipping-correctly:
+      path: skills/kotlin/using-strong-skipping-correctly
       if: test -d "$HOME/.codex"
     ~/.codex/skills/using-timeseries-databases:
       path: skills/data/using-timeseries-databases
@@ -1822,6 +1967,12 @@
     ~/.config/opencode/skills/audit-skills:
       path: skills/security/audit-skills
       if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/auditing-compose-performance:
+      path: skills/kotlin/auditing-compose-performance
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/avoiding-subcomposition-pitfalls:
+      path: skills/kotlin/avoiding-subcomposition-pitfalls
+      if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/aws-ec2:
       path: skills/platforms/aws-ec2
       if: test -d "$HOME/.config/opencode"
@@ -1885,6 +2036,9 @@
     ~/.config/opencode/skills/caveman-stats:
       path: skills/voice/caveman-stats
       if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/choosing-derivedstateof:
+      path: skills/kotlin/choosing-derivedstateof
+      if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/ci-cd-and-automation:
       path: skills/workflow/ci-cd-and-automation
       if: test -d "$HOME/.config/opencode"
@@ -1911,6 +2065,9 @@
       if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/code-simplification:
       path: skills/workflow/code-simplification
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/collecting-flows-safely:
+      path: skills/kotlin/collecting-flows-safely
       if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/comment:
       path: skills/workflow/comment
@@ -1950,6 +2107,9 @@
       if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/debugging-and-error-recovery:
       path: skills/workflow/debugging-and-error-recovery
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/deferring-state-reads:
+      path: skills/kotlin/deferring-state-reads
       if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/dependency-scanning:
       path: skills/security/dependency-scanning
@@ -1996,6 +2156,9 @@
     ~/.config/opencode/skills/documentation-and-adrs:
       path: skills/workflow/documentation-and-adrs
       if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/domain-decomposition-api-design-advisor:
+      path: skills/kotlin/domain-decomposition-api-design-advisor
+      if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/doubt-driven-development:
       path: skills/workflow/doubt-driven-development
       if: test -d "$HOME/.config/opencode"
@@ -2028,6 +2191,9 @@
       if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/error-debugging-error-trace:
       path: skills/workflow/error-debugging-error-trace
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/error-model-validation-architect:
+      path: skills/kotlin/error-model-validation-architect
       if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/fp-async:
       path: skills/languages/fp-async
@@ -2212,6 +2378,15 @@
     ~/.config/opencode/skills/golang-uber-fx:
       path: skills/go/golang-uber-fx
       if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/gradle-best-practices:
+      path: skills/kotlin/gradle-best-practices
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/gradle-kotlin-dsl-doctor:
+      path: skills/kotlin/gradle-kotlin-dsl-doctor
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/gradle-wrapper-upgrade:
+      path: skills/kotlin/gradle-wrapper-upgrade
+      if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/grafana-dashboards:
       path: skills/platforms/grafana-dashboards
       if: test -d "$HOME/.config/opencode"
@@ -2281,14 +2456,47 @@
     ~/.config/opencode/skills/javascript-pro:
       path: skills/frontend/javascript-pro
       if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/kotlin-build-kmp-gradle-governance:
+      path: skills/kotlin/kotlin-build-kmp-gradle-governance
+      if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/kotlin-coroutines:
       path: skills/languages/kotlin-coroutines
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/kotlin-data-kmp-data-layer:
+      path: skills/kotlin/kotlin-data-kmp-data-layer
       if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/kotlin-dsl-patterns:
       path: skills/languages/kotlin-dsl-patterns
       if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/kotlin-idiomatic-refactorer-spring-aware:
+      path: skills/kotlin/kotlin-idiomatic-refactorer-spring-aware
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/kotlin-kmp-code-review:
+      path: skills/kotlin/kotlin-kmp-code-review
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/kotlin-kmp-refactor-safety:
+      path: skills/kotlin/kotlin-kmp-refactor-safety
+      if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/kotlin-null-safety:
       path: skills/languages/kotlin-null-safety
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/kotlin-platform-kmp-bridges:
+      path: skills/kotlin/kotlin-platform-kmp-bridges
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/kotlin-project-architecture-review:
+      path: skills/kotlin/kotlin-project-architecture-review
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/kotlin-project-modularization:
+      path: skills/kotlin/kotlin-project-modularization
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/kotlin-project-state-management:
+      path: skills/kotlin/kotlin-project-state-management
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/kotlin-testing-kmp:
+      path: skills/kotlin/kotlin-testing-kmp
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/kotlin-ui-compose-multiplatform:
+      path: skills/kotlin/kotlin-ui-compose-multiplatform
       if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/kubernetes-hardening:
       path: skills/security/kubernetes-hardening
@@ -2473,8 +2681,17 @@
     ~/.config/opencode/skills/operating-kubernetes:
       path: skills/platforms/operating-kubernetes
       if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/optimizing-lazy-layouts:
+      path: skills/kotlin/optimizing-lazy-layouts
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/ordering-modifier-chains:
+      path: skills/kotlin/ordering-modifier-chains
+      if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/parametric-cad-validation:
       path: skills/domain/parametric-cad-validation
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/performance-concurrency-advisor:
+      path: skills/kotlin/performance-concurrency-advisor
       if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/performance-engineering:
       path: skills/ops/performance-engineering
@@ -2647,6 +2864,9 @@
     ~/.config/opencode/skills/stability-patterns:
       path: skills/backend/stability-patterns
       if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/stabilizing-compose-types:
+      path: skills/kotlin/stabilizing-compose-types
+      if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/strategic-ddd:
       path: skills/architecture/strategic-ddd
       if: test -d "$HOME/.config/opencode"
@@ -2661,6 +2881,9 @@
       if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/test-driven-development:
       path: skills/workflow/test-driven-development
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/test-suite-builder:
+      path: skills/kotlin/test-suite-builder
       if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/testing-strategies:
       path: skills/workflow/testing-strategies
@@ -2677,11 +2900,17 @@
     ~/.config/opencode/skills/ultracave:
       path: skills/voice/ultracave
       if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/understanding-stability-inference:
+      path: skills/kotlin/understanding-stability-inference
+      if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/using-agent-skills:
       path: skills/workflow/using-agent-skills
       if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/using-document-databases:
       path: skills/data/using-document-databases
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/using-efficient-effects:
+      path: skills/kotlin/using-efficient-effects
       if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/using-graph-databases:
       path: skills/data/using-graph-databases
@@ -2691,6 +2920,9 @@
       if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/using-relational-databases:
       path: skills/data/using-relational-databases
+      if: test -d "$HOME/.config/opencode"
+    ~/.config/opencode/skills/using-strong-skipping-correctly:
+      path: skills/kotlin/using-strong-skipping-correctly
       if: test -d "$HOME/.config/opencode"
     ~/.config/opencode/skills/using-timeseries-databases:
       path: skills/data/using-timeseries-databases
@@ -2881,6 +3113,12 @@
     ~/.copilot/skills/audit-skills:
       path: skills/security/audit-skills
       if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/auditing-compose-performance:
+      path: skills/kotlin/auditing-compose-performance
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/avoiding-subcomposition-pitfalls:
+      path: skills/kotlin/avoiding-subcomposition-pitfalls
+      if: test -d "$HOME/.copilot"
     ~/.copilot/skills/aws-ec2:
       path: skills/platforms/aws-ec2
       if: test -d "$HOME/.copilot"
@@ -2944,6 +3182,9 @@
     ~/.copilot/skills/caveman-stats:
       path: skills/voice/caveman-stats
       if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/choosing-derivedstateof:
+      path: skills/kotlin/choosing-derivedstateof
+      if: test -d "$HOME/.copilot"
     ~/.copilot/skills/ci-cd-and-automation:
       path: skills/workflow/ci-cd-and-automation
       if: test -d "$HOME/.copilot"
@@ -2970,6 +3211,9 @@
       if: test -d "$HOME/.copilot"
     ~/.copilot/skills/code-simplification:
       path: skills/workflow/code-simplification
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/collecting-flows-safely:
+      path: skills/kotlin/collecting-flows-safely
       if: test -d "$HOME/.copilot"
     ~/.copilot/skills/comment:
       path: skills/workflow/comment
@@ -3009,6 +3253,9 @@
       if: test -d "$HOME/.copilot"
     ~/.copilot/skills/debugging-and-error-recovery:
       path: skills/workflow/debugging-and-error-recovery
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/deferring-state-reads:
+      path: skills/kotlin/deferring-state-reads
       if: test -d "$HOME/.copilot"
     ~/.copilot/skills/dependency-scanning:
       path: skills/security/dependency-scanning
@@ -3055,6 +3302,9 @@
     ~/.copilot/skills/documentation-and-adrs:
       path: skills/workflow/documentation-and-adrs
       if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/domain-decomposition-api-design-advisor:
+      path: skills/kotlin/domain-decomposition-api-design-advisor
+      if: test -d "$HOME/.copilot"
     ~/.copilot/skills/doubt-driven-development:
       path: skills/workflow/doubt-driven-development
       if: test -d "$HOME/.copilot"
@@ -3087,6 +3337,9 @@
       if: test -d "$HOME/.copilot"
     ~/.copilot/skills/error-debugging-error-trace:
       path: skills/workflow/error-debugging-error-trace
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/error-model-validation-architect:
+      path: skills/kotlin/error-model-validation-architect
       if: test -d "$HOME/.copilot"
     ~/.copilot/skills/fp-async:
       path: skills/languages/fp-async
@@ -3271,6 +3524,15 @@
     ~/.copilot/skills/golang-uber-fx:
       path: skills/go/golang-uber-fx
       if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/gradle-best-practices:
+      path: skills/kotlin/gradle-best-practices
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/gradle-kotlin-dsl-doctor:
+      path: skills/kotlin/gradle-kotlin-dsl-doctor
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/gradle-wrapper-upgrade:
+      path: skills/kotlin/gradle-wrapper-upgrade
+      if: test -d "$HOME/.copilot"
     ~/.copilot/skills/grafana-dashboards:
       path: skills/platforms/grafana-dashboards
       if: test -d "$HOME/.copilot"
@@ -3340,14 +3602,47 @@
     ~/.copilot/skills/javascript-pro:
       path: skills/frontend/javascript-pro
       if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/kotlin-build-kmp-gradle-governance:
+      path: skills/kotlin/kotlin-build-kmp-gradle-governance
+      if: test -d "$HOME/.copilot"
     ~/.copilot/skills/kotlin-coroutines:
       path: skills/languages/kotlin-coroutines
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/kotlin-data-kmp-data-layer:
+      path: skills/kotlin/kotlin-data-kmp-data-layer
       if: test -d "$HOME/.copilot"
     ~/.copilot/skills/kotlin-dsl-patterns:
       path: skills/languages/kotlin-dsl-patterns
       if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/kotlin-idiomatic-refactorer-spring-aware:
+      path: skills/kotlin/kotlin-idiomatic-refactorer-spring-aware
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/kotlin-kmp-code-review:
+      path: skills/kotlin/kotlin-kmp-code-review
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/kotlin-kmp-refactor-safety:
+      path: skills/kotlin/kotlin-kmp-refactor-safety
+      if: test -d "$HOME/.copilot"
     ~/.copilot/skills/kotlin-null-safety:
       path: skills/languages/kotlin-null-safety
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/kotlin-platform-kmp-bridges:
+      path: skills/kotlin/kotlin-platform-kmp-bridges
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/kotlin-project-architecture-review:
+      path: skills/kotlin/kotlin-project-architecture-review
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/kotlin-project-modularization:
+      path: skills/kotlin/kotlin-project-modularization
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/kotlin-project-state-management:
+      path: skills/kotlin/kotlin-project-state-management
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/kotlin-testing-kmp:
+      path: skills/kotlin/kotlin-testing-kmp
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/kotlin-ui-compose-multiplatform:
+      path: skills/kotlin/kotlin-ui-compose-multiplatform
       if: test -d "$HOME/.copilot"
     ~/.copilot/skills/kubernetes-hardening:
       path: skills/security/kubernetes-hardening
@@ -3532,8 +3827,17 @@
     ~/.copilot/skills/operating-kubernetes:
       path: skills/platforms/operating-kubernetes
       if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/optimizing-lazy-layouts:
+      path: skills/kotlin/optimizing-lazy-layouts
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/ordering-modifier-chains:
+      path: skills/kotlin/ordering-modifier-chains
+      if: test -d "$HOME/.copilot"
     ~/.copilot/skills/parametric-cad-validation:
       path: skills/domain/parametric-cad-validation
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/performance-concurrency-advisor:
+      path: skills/kotlin/performance-concurrency-advisor
       if: test -d "$HOME/.copilot"
     ~/.copilot/skills/performance-engineering:
       path: skills/ops/performance-engineering
@@ -3706,6 +4010,9 @@
     ~/.copilot/skills/stability-patterns:
       path: skills/backend/stability-patterns
       if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/stabilizing-compose-types:
+      path: skills/kotlin/stabilizing-compose-types
+      if: test -d "$HOME/.copilot"
     ~/.copilot/skills/strategic-ddd:
       path: skills/architecture/strategic-ddd
       if: test -d "$HOME/.copilot"
@@ -3720,6 +4027,9 @@
       if: test -d "$HOME/.copilot"
     ~/.copilot/skills/test-driven-development:
       path: skills/workflow/test-driven-development
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/test-suite-builder:
+      path: skills/kotlin/test-suite-builder
       if: test -d "$HOME/.copilot"
     ~/.copilot/skills/testing-strategies:
       path: skills/workflow/testing-strategies
@@ -3736,11 +4046,17 @@
     ~/.copilot/skills/ultracave:
       path: skills/voice/ultracave
       if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/understanding-stability-inference:
+      path: skills/kotlin/understanding-stability-inference
+      if: test -d "$HOME/.copilot"
     ~/.copilot/skills/using-agent-skills:
       path: skills/workflow/using-agent-skills
       if: test -d "$HOME/.copilot"
     ~/.copilot/skills/using-document-databases:
       path: skills/data/using-document-databases
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/using-efficient-effects:
+      path: skills/kotlin/using-efficient-effects
       if: test -d "$HOME/.copilot"
     ~/.copilot/skills/using-graph-databases:
       path: skills/data/using-graph-databases
@@ -3750,6 +4066,9 @@
       if: test -d "$HOME/.copilot"
     ~/.copilot/skills/using-relational-databases:
       path: skills/data/using-relational-databases
+      if: test -d "$HOME/.copilot"
+    ~/.copilot/skills/using-strong-skipping-correctly:
+      path: skills/kotlin/using-strong-skipping-correctly
       if: test -d "$HOME/.copilot"
     ~/.copilot/skills/using-timeseries-databases:
       path: skills/data/using-timeseries-databases
@@ -3940,6 +4259,12 @@
     ~/.cursor/skills/audit-skills:
       path: skills/security/audit-skills
       if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/auditing-compose-performance:
+      path: skills/kotlin/auditing-compose-performance
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/avoiding-subcomposition-pitfalls:
+      path: skills/kotlin/avoiding-subcomposition-pitfalls
+      if: test -d "$HOME/.cursor"
     ~/.cursor/skills/aws-ec2:
       path: skills/platforms/aws-ec2
       if: test -d "$HOME/.cursor"
@@ -4003,6 +4328,9 @@
     ~/.cursor/skills/caveman-stats:
       path: skills/voice/caveman-stats
       if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/choosing-derivedstateof:
+      path: skills/kotlin/choosing-derivedstateof
+      if: test -d "$HOME/.cursor"
     ~/.cursor/skills/ci-cd-and-automation:
       path: skills/workflow/ci-cd-and-automation
       if: test -d "$HOME/.cursor"
@@ -4029,6 +4357,9 @@
       if: test -d "$HOME/.cursor"
     ~/.cursor/skills/code-simplification:
       path: skills/workflow/code-simplification
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/collecting-flows-safely:
+      path: skills/kotlin/collecting-flows-safely
       if: test -d "$HOME/.cursor"
     ~/.cursor/skills/comment:
       path: skills/workflow/comment
@@ -4068,6 +4399,9 @@
       if: test -d "$HOME/.cursor"
     ~/.cursor/skills/debugging-and-error-recovery:
       path: skills/workflow/debugging-and-error-recovery
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/deferring-state-reads:
+      path: skills/kotlin/deferring-state-reads
       if: test -d "$HOME/.cursor"
     ~/.cursor/skills/dependency-scanning:
       path: skills/security/dependency-scanning
@@ -4114,6 +4448,9 @@
     ~/.cursor/skills/documentation-and-adrs:
       path: skills/workflow/documentation-and-adrs
       if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/domain-decomposition-api-design-advisor:
+      path: skills/kotlin/domain-decomposition-api-design-advisor
+      if: test -d "$HOME/.cursor"
     ~/.cursor/skills/doubt-driven-development:
       path: skills/workflow/doubt-driven-development
       if: test -d "$HOME/.cursor"
@@ -4146,6 +4483,9 @@
       if: test -d "$HOME/.cursor"
     ~/.cursor/skills/error-debugging-error-trace:
       path: skills/workflow/error-debugging-error-trace
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/error-model-validation-architect:
+      path: skills/kotlin/error-model-validation-architect
       if: test -d "$HOME/.cursor"
     ~/.cursor/skills/fp-async:
       path: skills/languages/fp-async
@@ -4330,6 +4670,15 @@
     ~/.cursor/skills/golang-uber-fx:
       path: skills/go/golang-uber-fx
       if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/gradle-best-practices:
+      path: skills/kotlin/gradle-best-practices
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/gradle-kotlin-dsl-doctor:
+      path: skills/kotlin/gradle-kotlin-dsl-doctor
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/gradle-wrapper-upgrade:
+      path: skills/kotlin/gradle-wrapper-upgrade
+      if: test -d "$HOME/.cursor"
     ~/.cursor/skills/grafana-dashboards:
       path: skills/platforms/grafana-dashboards
       if: test -d "$HOME/.cursor"
@@ -4399,14 +4748,47 @@
     ~/.cursor/skills/javascript-pro:
       path: skills/frontend/javascript-pro
       if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/kotlin-build-kmp-gradle-governance:
+      path: skills/kotlin/kotlin-build-kmp-gradle-governance
+      if: test -d "$HOME/.cursor"
     ~/.cursor/skills/kotlin-coroutines:
       path: skills/languages/kotlin-coroutines
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/kotlin-data-kmp-data-layer:
+      path: skills/kotlin/kotlin-data-kmp-data-layer
       if: test -d "$HOME/.cursor"
     ~/.cursor/skills/kotlin-dsl-patterns:
       path: skills/languages/kotlin-dsl-patterns
       if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/kotlin-idiomatic-refactorer-spring-aware:
+      path: skills/kotlin/kotlin-idiomatic-refactorer-spring-aware
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/kotlin-kmp-code-review:
+      path: skills/kotlin/kotlin-kmp-code-review
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/kotlin-kmp-refactor-safety:
+      path: skills/kotlin/kotlin-kmp-refactor-safety
+      if: test -d "$HOME/.cursor"
     ~/.cursor/skills/kotlin-null-safety:
       path: skills/languages/kotlin-null-safety
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/kotlin-platform-kmp-bridges:
+      path: skills/kotlin/kotlin-platform-kmp-bridges
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/kotlin-project-architecture-review:
+      path: skills/kotlin/kotlin-project-architecture-review
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/kotlin-project-modularization:
+      path: skills/kotlin/kotlin-project-modularization
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/kotlin-project-state-management:
+      path: skills/kotlin/kotlin-project-state-management
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/kotlin-testing-kmp:
+      path: skills/kotlin/kotlin-testing-kmp
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/kotlin-ui-compose-multiplatform:
+      path: skills/kotlin/kotlin-ui-compose-multiplatform
       if: test -d "$HOME/.cursor"
     ~/.cursor/skills/kubernetes-hardening:
       path: skills/security/kubernetes-hardening
@@ -4591,8 +4973,17 @@
     ~/.cursor/skills/operating-kubernetes:
       path: skills/platforms/operating-kubernetes
       if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/optimizing-lazy-layouts:
+      path: skills/kotlin/optimizing-lazy-layouts
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/ordering-modifier-chains:
+      path: skills/kotlin/ordering-modifier-chains
+      if: test -d "$HOME/.cursor"
     ~/.cursor/skills/parametric-cad-validation:
       path: skills/domain/parametric-cad-validation
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/performance-concurrency-advisor:
+      path: skills/kotlin/performance-concurrency-advisor
       if: test -d "$HOME/.cursor"
     ~/.cursor/skills/performance-engineering:
       path: skills/ops/performance-engineering
@@ -4765,6 +5156,9 @@
     ~/.cursor/skills/stability-patterns:
       path: skills/backend/stability-patterns
       if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/stabilizing-compose-types:
+      path: skills/kotlin/stabilizing-compose-types
+      if: test -d "$HOME/.cursor"
     ~/.cursor/skills/strategic-ddd:
       path: skills/architecture/strategic-ddd
       if: test -d "$HOME/.cursor"
@@ -4779,6 +5173,9 @@
       if: test -d "$HOME/.cursor"
     ~/.cursor/skills/test-driven-development:
       path: skills/workflow/test-driven-development
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/test-suite-builder:
+      path: skills/kotlin/test-suite-builder
       if: test -d "$HOME/.cursor"
     ~/.cursor/skills/testing-strategies:
       path: skills/workflow/testing-strategies
@@ -4795,11 +5192,17 @@
     ~/.cursor/skills/ultracave:
       path: skills/voice/ultracave
       if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/understanding-stability-inference:
+      path: skills/kotlin/understanding-stability-inference
+      if: test -d "$HOME/.cursor"
     ~/.cursor/skills/using-agent-skills:
       path: skills/workflow/using-agent-skills
       if: test -d "$HOME/.cursor"
     ~/.cursor/skills/using-document-databases:
       path: skills/data/using-document-databases
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/using-efficient-effects:
+      path: skills/kotlin/using-efficient-effects
       if: test -d "$HOME/.cursor"
     ~/.cursor/skills/using-graph-databases:
       path: skills/data/using-graph-databases
@@ -4809,6 +5212,9 @@
       if: test -d "$HOME/.cursor"
     ~/.cursor/skills/using-relational-databases:
       path: skills/data/using-relational-databases
+      if: test -d "$HOME/.cursor"
+    ~/.cursor/skills/using-strong-skipping-correctly:
+      path: skills/kotlin/using-strong-skipping-correctly
       if: test -d "$HOME/.cursor"
     ~/.cursor/skills/using-timeseries-databases:
       path: skills/data/using-timeseries-databases
@@ -4999,6 +5405,12 @@
     ~/.gemini/skills/audit-skills:
       path: skills/security/audit-skills
       if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/auditing-compose-performance:
+      path: skills/kotlin/auditing-compose-performance
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/avoiding-subcomposition-pitfalls:
+      path: skills/kotlin/avoiding-subcomposition-pitfalls
+      if: test -d "$HOME/.gemini"
     ~/.gemini/skills/aws-ec2:
       path: skills/platforms/aws-ec2
       if: test -d "$HOME/.gemini"
@@ -5062,6 +5474,9 @@
     ~/.gemini/skills/caveman-stats:
       path: skills/voice/caveman-stats
       if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/choosing-derivedstateof:
+      path: skills/kotlin/choosing-derivedstateof
+      if: test -d "$HOME/.gemini"
     ~/.gemini/skills/ci-cd-and-automation:
       path: skills/workflow/ci-cd-and-automation
       if: test -d "$HOME/.gemini"
@@ -5088,6 +5503,9 @@
       if: test -d "$HOME/.gemini"
     ~/.gemini/skills/code-simplification:
       path: skills/workflow/code-simplification
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/collecting-flows-safely:
+      path: skills/kotlin/collecting-flows-safely
       if: test -d "$HOME/.gemini"
     ~/.gemini/skills/comment:
       path: skills/workflow/comment
@@ -5127,6 +5545,9 @@
       if: test -d "$HOME/.gemini"
     ~/.gemini/skills/debugging-and-error-recovery:
       path: skills/workflow/debugging-and-error-recovery
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/deferring-state-reads:
+      path: skills/kotlin/deferring-state-reads
       if: test -d "$HOME/.gemini"
     ~/.gemini/skills/dependency-scanning:
       path: skills/security/dependency-scanning
@@ -5173,6 +5594,9 @@
     ~/.gemini/skills/documentation-and-adrs:
       path: skills/workflow/documentation-and-adrs
       if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/domain-decomposition-api-design-advisor:
+      path: skills/kotlin/domain-decomposition-api-design-advisor
+      if: test -d "$HOME/.gemini"
     ~/.gemini/skills/doubt-driven-development:
       path: skills/workflow/doubt-driven-development
       if: test -d "$HOME/.gemini"
@@ -5205,6 +5629,9 @@
       if: test -d "$HOME/.gemini"
     ~/.gemini/skills/error-debugging-error-trace:
       path: skills/workflow/error-debugging-error-trace
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/error-model-validation-architect:
+      path: skills/kotlin/error-model-validation-architect
       if: test -d "$HOME/.gemini"
     ~/.gemini/skills/fp-async:
       path: skills/languages/fp-async
@@ -5389,6 +5816,15 @@
     ~/.gemini/skills/golang-uber-fx:
       path: skills/go/golang-uber-fx
       if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/gradle-best-practices:
+      path: skills/kotlin/gradle-best-practices
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/gradle-kotlin-dsl-doctor:
+      path: skills/kotlin/gradle-kotlin-dsl-doctor
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/gradle-wrapper-upgrade:
+      path: skills/kotlin/gradle-wrapper-upgrade
+      if: test -d "$HOME/.gemini"
     ~/.gemini/skills/grafana-dashboards:
       path: skills/platforms/grafana-dashboards
       if: test -d "$HOME/.gemini"
@@ -5458,14 +5894,47 @@
     ~/.gemini/skills/javascript-pro:
       path: skills/frontend/javascript-pro
       if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/kotlin-build-kmp-gradle-governance:
+      path: skills/kotlin/kotlin-build-kmp-gradle-governance
+      if: test -d "$HOME/.gemini"
     ~/.gemini/skills/kotlin-coroutines:
       path: skills/languages/kotlin-coroutines
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/kotlin-data-kmp-data-layer:
+      path: skills/kotlin/kotlin-data-kmp-data-layer
       if: test -d "$HOME/.gemini"
     ~/.gemini/skills/kotlin-dsl-patterns:
       path: skills/languages/kotlin-dsl-patterns
       if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/kotlin-idiomatic-refactorer-spring-aware:
+      path: skills/kotlin/kotlin-idiomatic-refactorer-spring-aware
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/kotlin-kmp-code-review:
+      path: skills/kotlin/kotlin-kmp-code-review
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/kotlin-kmp-refactor-safety:
+      path: skills/kotlin/kotlin-kmp-refactor-safety
+      if: test -d "$HOME/.gemini"
     ~/.gemini/skills/kotlin-null-safety:
       path: skills/languages/kotlin-null-safety
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/kotlin-platform-kmp-bridges:
+      path: skills/kotlin/kotlin-platform-kmp-bridges
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/kotlin-project-architecture-review:
+      path: skills/kotlin/kotlin-project-architecture-review
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/kotlin-project-modularization:
+      path: skills/kotlin/kotlin-project-modularization
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/kotlin-project-state-management:
+      path: skills/kotlin/kotlin-project-state-management
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/kotlin-testing-kmp:
+      path: skills/kotlin/kotlin-testing-kmp
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/kotlin-ui-compose-multiplatform:
+      path: skills/kotlin/kotlin-ui-compose-multiplatform
       if: test -d "$HOME/.gemini"
     ~/.gemini/skills/kubernetes-hardening:
       path: skills/security/kubernetes-hardening
@@ -5650,8 +6119,17 @@
     ~/.gemini/skills/operating-kubernetes:
       path: skills/platforms/operating-kubernetes
       if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/optimizing-lazy-layouts:
+      path: skills/kotlin/optimizing-lazy-layouts
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/ordering-modifier-chains:
+      path: skills/kotlin/ordering-modifier-chains
+      if: test -d "$HOME/.gemini"
     ~/.gemini/skills/parametric-cad-validation:
       path: skills/domain/parametric-cad-validation
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/performance-concurrency-advisor:
+      path: skills/kotlin/performance-concurrency-advisor
       if: test -d "$HOME/.gemini"
     ~/.gemini/skills/performance-engineering:
       path: skills/ops/performance-engineering
@@ -5824,6 +6302,9 @@
     ~/.gemini/skills/stability-patterns:
       path: skills/backend/stability-patterns
       if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/stabilizing-compose-types:
+      path: skills/kotlin/stabilizing-compose-types
+      if: test -d "$HOME/.gemini"
     ~/.gemini/skills/strategic-ddd:
       path: skills/architecture/strategic-ddd
       if: test -d "$HOME/.gemini"
@@ -5838,6 +6319,9 @@
       if: test -d "$HOME/.gemini"
     ~/.gemini/skills/test-driven-development:
       path: skills/workflow/test-driven-development
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/test-suite-builder:
+      path: skills/kotlin/test-suite-builder
       if: test -d "$HOME/.gemini"
     ~/.gemini/skills/testing-strategies:
       path: skills/workflow/testing-strategies
@@ -5854,11 +6338,17 @@
     ~/.gemini/skills/ultracave:
       path: skills/voice/ultracave
       if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/understanding-stability-inference:
+      path: skills/kotlin/understanding-stability-inference
+      if: test -d "$HOME/.gemini"
     ~/.gemini/skills/using-agent-skills:
       path: skills/workflow/using-agent-skills
       if: test -d "$HOME/.gemini"
     ~/.gemini/skills/using-document-databases:
       path: skills/data/using-document-databases
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/using-efficient-effects:
+      path: skills/kotlin/using-efficient-effects
       if: test -d "$HOME/.gemini"
     ~/.gemini/skills/using-graph-databases:
       path: skills/data/using-graph-databases
@@ -5868,6 +6358,9 @@
       if: test -d "$HOME/.gemini"
     ~/.gemini/skills/using-relational-databases:
       path: skills/data/using-relational-databases
+      if: test -d "$HOME/.gemini"
+    ~/.gemini/skills/using-strong-skipping-correctly:
+      path: skills/kotlin/using-strong-skipping-correctly
       if: test -d "$HOME/.gemini"
     ~/.gemini/skills/using-timeseries-databases:
       path: skills/data/using-timeseries-databases
@@ -6058,6 +6551,12 @@
     ~/.hermes/skills/audit-skills:
       path: skills/security/audit-skills
       if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/auditing-compose-performance:
+      path: skills/kotlin/auditing-compose-performance
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/avoiding-subcomposition-pitfalls:
+      path: skills/kotlin/avoiding-subcomposition-pitfalls
+      if: test -d "$HOME/.hermes"
     ~/.hermes/skills/aws-ec2:
       path: skills/platforms/aws-ec2
       if: test -d "$HOME/.hermes"
@@ -6121,6 +6620,9 @@
     ~/.hermes/skills/caveman-stats:
       path: skills/voice/caveman-stats
       if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/choosing-derivedstateof:
+      path: skills/kotlin/choosing-derivedstateof
+      if: test -d "$HOME/.hermes"
     ~/.hermes/skills/ci-cd-and-automation:
       path: skills/workflow/ci-cd-and-automation
       if: test -d "$HOME/.hermes"
@@ -6147,6 +6649,9 @@
       if: test -d "$HOME/.hermes"
     ~/.hermes/skills/code-simplification:
       path: skills/workflow/code-simplification
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/collecting-flows-safely:
+      path: skills/kotlin/collecting-flows-safely
       if: test -d "$HOME/.hermes"
     ~/.hermes/skills/comment:
       path: skills/workflow/comment
@@ -6186,6 +6691,9 @@
       if: test -d "$HOME/.hermes"
     ~/.hermes/skills/debugging-and-error-recovery:
       path: skills/workflow/debugging-and-error-recovery
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/deferring-state-reads:
+      path: skills/kotlin/deferring-state-reads
       if: test -d "$HOME/.hermes"
     ~/.hermes/skills/dependency-scanning:
       path: skills/security/dependency-scanning
@@ -6232,6 +6740,9 @@
     ~/.hermes/skills/documentation-and-adrs:
       path: skills/workflow/documentation-and-adrs
       if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/domain-decomposition-api-design-advisor:
+      path: skills/kotlin/domain-decomposition-api-design-advisor
+      if: test -d "$HOME/.hermes"
     ~/.hermes/skills/doubt-driven-development:
       path: skills/workflow/doubt-driven-development
       if: test -d "$HOME/.hermes"
@@ -6264,6 +6775,9 @@
       if: test -d "$HOME/.hermes"
     ~/.hermes/skills/error-debugging-error-trace:
       path: skills/workflow/error-debugging-error-trace
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/error-model-validation-architect:
+      path: skills/kotlin/error-model-validation-architect
       if: test -d "$HOME/.hermes"
     ~/.hermes/skills/fp-async:
       path: skills/languages/fp-async
@@ -6448,6 +6962,15 @@
     ~/.hermes/skills/golang-uber-fx:
       path: skills/go/golang-uber-fx
       if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/gradle-best-practices:
+      path: skills/kotlin/gradle-best-practices
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/gradle-kotlin-dsl-doctor:
+      path: skills/kotlin/gradle-kotlin-dsl-doctor
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/gradle-wrapper-upgrade:
+      path: skills/kotlin/gradle-wrapper-upgrade
+      if: test -d "$HOME/.hermes"
     ~/.hermes/skills/grafana-dashboards:
       path: skills/platforms/grafana-dashboards
       if: test -d "$HOME/.hermes"
@@ -6517,14 +7040,47 @@
     ~/.hermes/skills/javascript-pro:
       path: skills/frontend/javascript-pro
       if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/kotlin-build-kmp-gradle-governance:
+      path: skills/kotlin/kotlin-build-kmp-gradle-governance
+      if: test -d "$HOME/.hermes"
     ~/.hermes/skills/kotlin-coroutines:
       path: skills/languages/kotlin-coroutines
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/kotlin-data-kmp-data-layer:
+      path: skills/kotlin/kotlin-data-kmp-data-layer
       if: test -d "$HOME/.hermes"
     ~/.hermes/skills/kotlin-dsl-patterns:
       path: skills/languages/kotlin-dsl-patterns
       if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/kotlin-idiomatic-refactorer-spring-aware:
+      path: skills/kotlin/kotlin-idiomatic-refactorer-spring-aware
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/kotlin-kmp-code-review:
+      path: skills/kotlin/kotlin-kmp-code-review
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/kotlin-kmp-refactor-safety:
+      path: skills/kotlin/kotlin-kmp-refactor-safety
+      if: test -d "$HOME/.hermes"
     ~/.hermes/skills/kotlin-null-safety:
       path: skills/languages/kotlin-null-safety
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/kotlin-platform-kmp-bridges:
+      path: skills/kotlin/kotlin-platform-kmp-bridges
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/kotlin-project-architecture-review:
+      path: skills/kotlin/kotlin-project-architecture-review
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/kotlin-project-modularization:
+      path: skills/kotlin/kotlin-project-modularization
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/kotlin-project-state-management:
+      path: skills/kotlin/kotlin-project-state-management
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/kotlin-testing-kmp:
+      path: skills/kotlin/kotlin-testing-kmp
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/kotlin-ui-compose-multiplatform:
+      path: skills/kotlin/kotlin-ui-compose-multiplatform
       if: test -d "$HOME/.hermes"
     ~/.hermes/skills/kubernetes-hardening:
       path: skills/security/kubernetes-hardening
@@ -6709,8 +7265,17 @@
     ~/.hermes/skills/operating-kubernetes:
       path: skills/platforms/operating-kubernetes
       if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/optimizing-lazy-layouts:
+      path: skills/kotlin/optimizing-lazy-layouts
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/ordering-modifier-chains:
+      path: skills/kotlin/ordering-modifier-chains
+      if: test -d "$HOME/.hermes"
     ~/.hermes/skills/parametric-cad-validation:
       path: skills/domain/parametric-cad-validation
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/performance-concurrency-advisor:
+      path: skills/kotlin/performance-concurrency-advisor
       if: test -d "$HOME/.hermes"
     ~/.hermes/skills/performance-engineering:
       path: skills/ops/performance-engineering
@@ -6883,6 +7448,9 @@
     ~/.hermes/skills/stability-patterns:
       path: skills/backend/stability-patterns
       if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/stabilizing-compose-types:
+      path: skills/kotlin/stabilizing-compose-types
+      if: test -d "$HOME/.hermes"
     ~/.hermes/skills/strategic-ddd:
       path: skills/architecture/strategic-ddd
       if: test -d "$HOME/.hermes"
@@ -6897,6 +7465,9 @@
       if: test -d "$HOME/.hermes"
     ~/.hermes/skills/test-driven-development:
       path: skills/workflow/test-driven-development
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/test-suite-builder:
+      path: skills/kotlin/test-suite-builder
       if: test -d "$HOME/.hermes"
     ~/.hermes/skills/testing-strategies:
       path: skills/workflow/testing-strategies
@@ -6913,11 +7484,17 @@
     ~/.hermes/skills/ultracave:
       path: skills/voice/ultracave
       if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/understanding-stability-inference:
+      path: skills/kotlin/understanding-stability-inference
+      if: test -d "$HOME/.hermes"
     ~/.hermes/skills/using-agent-skills:
       path: skills/workflow/using-agent-skills
       if: test -d "$HOME/.hermes"
     ~/.hermes/skills/using-document-databases:
       path: skills/data/using-document-databases
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/using-efficient-effects:
+      path: skills/kotlin/using-efficient-effects
       if: test -d "$HOME/.hermes"
     ~/.hermes/skills/using-graph-databases:
       path: skills/data/using-graph-databases
@@ -6927,6 +7504,9 @@
       if: test -d "$HOME/.hermes"
     ~/.hermes/skills/using-relational-databases:
       path: skills/data/using-relational-databases
+      if: test -d "$HOME/.hermes"
+    ~/.hermes/skills/using-strong-skipping-correctly:
+      path: skills/kotlin/using-strong-skipping-correctly
       if: test -d "$HOME/.hermes"
     ~/.hermes/skills/using-timeseries-databases:
       path: skills/data/using-timeseries-databases
@@ -7117,6 +7697,12 @@
     ~/.pi/agent/skills/audit-skills:
       path: skills/security/audit-skills
       if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/auditing-compose-performance:
+      path: skills/kotlin/auditing-compose-performance
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/avoiding-subcomposition-pitfalls:
+      path: skills/kotlin/avoiding-subcomposition-pitfalls
+      if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/aws-ec2:
       path: skills/platforms/aws-ec2
       if: test -d "$HOME/.pi/agent"
@@ -7180,6 +7766,9 @@
     ~/.pi/agent/skills/caveman-stats:
       path: skills/voice/caveman-stats
       if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/choosing-derivedstateof:
+      path: skills/kotlin/choosing-derivedstateof
+      if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/ci-cd-and-automation:
       path: skills/workflow/ci-cd-and-automation
       if: test -d "$HOME/.pi/agent"
@@ -7206,6 +7795,9 @@
       if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/code-simplification:
       path: skills/workflow/code-simplification
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/collecting-flows-safely:
+      path: skills/kotlin/collecting-flows-safely
       if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/comment:
       path: skills/workflow/comment
@@ -7245,6 +7837,9 @@
       if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/debugging-and-error-recovery:
       path: skills/workflow/debugging-and-error-recovery
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/deferring-state-reads:
+      path: skills/kotlin/deferring-state-reads
       if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/dependency-scanning:
       path: skills/security/dependency-scanning
@@ -7291,6 +7886,9 @@
     ~/.pi/agent/skills/documentation-and-adrs:
       path: skills/workflow/documentation-and-adrs
       if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/domain-decomposition-api-design-advisor:
+      path: skills/kotlin/domain-decomposition-api-design-advisor
+      if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/doubt-driven-development:
       path: skills/workflow/doubt-driven-development
       if: test -d "$HOME/.pi/agent"
@@ -7323,6 +7921,9 @@
       if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/error-debugging-error-trace:
       path: skills/workflow/error-debugging-error-trace
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/error-model-validation-architect:
+      path: skills/kotlin/error-model-validation-architect
       if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/fp-async:
       path: skills/languages/fp-async
@@ -7507,6 +8108,15 @@
     ~/.pi/agent/skills/golang-uber-fx:
       path: skills/go/golang-uber-fx
       if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/gradle-best-practices:
+      path: skills/kotlin/gradle-best-practices
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/gradle-kotlin-dsl-doctor:
+      path: skills/kotlin/gradle-kotlin-dsl-doctor
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/gradle-wrapper-upgrade:
+      path: skills/kotlin/gradle-wrapper-upgrade
+      if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/grafana-dashboards:
       path: skills/platforms/grafana-dashboards
       if: test -d "$HOME/.pi/agent"
@@ -7576,14 +8186,47 @@
     ~/.pi/agent/skills/javascript-pro:
       path: skills/frontend/javascript-pro
       if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/kotlin-build-kmp-gradle-governance:
+      path: skills/kotlin/kotlin-build-kmp-gradle-governance
+      if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/kotlin-coroutines:
       path: skills/languages/kotlin-coroutines
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/kotlin-data-kmp-data-layer:
+      path: skills/kotlin/kotlin-data-kmp-data-layer
       if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/kotlin-dsl-patterns:
       path: skills/languages/kotlin-dsl-patterns
       if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/kotlin-idiomatic-refactorer-spring-aware:
+      path: skills/kotlin/kotlin-idiomatic-refactorer-spring-aware
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/kotlin-kmp-code-review:
+      path: skills/kotlin/kotlin-kmp-code-review
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/kotlin-kmp-refactor-safety:
+      path: skills/kotlin/kotlin-kmp-refactor-safety
+      if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/kotlin-null-safety:
       path: skills/languages/kotlin-null-safety
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/kotlin-platform-kmp-bridges:
+      path: skills/kotlin/kotlin-platform-kmp-bridges
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/kotlin-project-architecture-review:
+      path: skills/kotlin/kotlin-project-architecture-review
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/kotlin-project-modularization:
+      path: skills/kotlin/kotlin-project-modularization
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/kotlin-project-state-management:
+      path: skills/kotlin/kotlin-project-state-management
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/kotlin-testing-kmp:
+      path: skills/kotlin/kotlin-testing-kmp
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/kotlin-ui-compose-multiplatform:
+      path: skills/kotlin/kotlin-ui-compose-multiplatform
       if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/kubernetes-hardening:
       path: skills/security/kubernetes-hardening
@@ -7681,8 +8324,17 @@
     ~/.pi/agent/skills/operating-kubernetes:
       path: skills/platforms/operating-kubernetes
       if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/optimizing-lazy-layouts:
+      path: skills/kotlin/optimizing-lazy-layouts
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/ordering-modifier-chains:
+      path: skills/kotlin/ordering-modifier-chains
+      if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/parametric-cad-validation:
       path: skills/domain/parametric-cad-validation
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/performance-concurrency-advisor:
+      path: skills/kotlin/performance-concurrency-advisor
       if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/performance-engineering:
       path: skills/ops/performance-engineering
@@ -7855,6 +8507,9 @@
     ~/.pi/agent/skills/stability-patterns:
       path: skills/backend/stability-patterns
       if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/stabilizing-compose-types:
+      path: skills/kotlin/stabilizing-compose-types
+      if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/strategic-ddd:
       path: skills/architecture/strategic-ddd
       if: test -d "$HOME/.pi/agent"
@@ -7869,6 +8524,9 @@
       if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/test-driven-development:
       path: skills/workflow/test-driven-development
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/test-suite-builder:
+      path: skills/kotlin/test-suite-builder
       if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/testing-strategies:
       path: skills/workflow/testing-strategies
@@ -7885,11 +8543,17 @@
     ~/.pi/agent/skills/ultracave:
       path: skills/voice/ultracave
       if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/understanding-stability-inference:
+      path: skills/kotlin/understanding-stability-inference
+      if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/using-agent-skills:
       path: skills/workflow/using-agent-skills
       if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/using-document-databases:
       path: skills/data/using-document-databases
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/using-efficient-effects:
+      path: skills/kotlin/using-efficient-effects
       if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/using-graph-databases:
       path: skills/data/using-graph-databases
@@ -7899,6 +8563,9 @@
       if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/using-relational-databases:
       path: skills/data/using-relational-databases
+      if: test -d "$HOME/.pi/agent"
+    ~/.pi/agent/skills/using-strong-skipping-correctly:
+      path: skills/kotlin/using-strong-skipping-correctly
       if: test -d "$HOME/.pi/agent"
     ~/.pi/agent/skills/using-timeseries-databases:
       path: skills/data/using-timeseries-databases

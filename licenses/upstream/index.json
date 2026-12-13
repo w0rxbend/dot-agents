@@ -158,5 +158,33 @@
     "sha": "be3f7b28e564e7dd05eaf59d64adba1a4065ac0e",
     "html_url": "https://github.com/0xsarwagya/ontoly/blob/main/LICENSE",
     "file": "licenses/upstream/0xsarwagya--ontoly.txt"
+  },
+  "mmiani/kotlin-kmp-claude-agent-skills": {
+    "spdx": "Apache-2.0",
+    "path": "LICENSE",
+    "sha": "cb1b90720b96142b39fae60d9efe8850c699647c",
+    "html_url": "https://github.com/mmiani/kotlin-kmp-claude-agent-skills/blob/main/LICENSE",
+    "file": "licenses/upstream/mmiani--kotlin-kmp-claude-agent-skills.txt"
+  },
+  "Kotlin/kotlin-backend-agent-skills": {
+    "spdx": "MIT",
+    "path": "LICENSE",
+    "sha": "e530be9fdd5bc0ed13745b80de9685ad244b44e8",
+    "html_url": "https://github.com/Kotlin/kotlin-backend-agent-skills/blob/main/LICENSE",
+    "file": "licenses/upstream/Kotlin--kotlin-backend-agent-skills.txt"
+  },
+  "skydoves/compose-performance-skills": {
+    "spdx": "Apache-2.0",
+    "path": "LICENSE",
+    "sha": "898a79fbc4e0ef1d303c6f4ecffe2e91db41f497",
+    "html_url": "https://github.com/skydoves/compose-performance-skills/blob/main/LICENSE",
+    "file": "licenses/upstream/skydoves--compose-performance-skills.txt"
+  },
+  "gradle/gradle-skills": {
+    "spdx": "Apache-2.0",
+    "path": "LICENSE",
+    "sha": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+    "html_url": "https://github.com/gradle/gradle-skills/blob/main/LICENSE",
+    "file": "licenses/upstream/gradle--gradle-skills.txt"
   }
 }
