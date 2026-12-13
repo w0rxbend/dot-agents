@@ -1,13 +1,13 @@
-# `stability_config.conf` — full grammar and worked examples
+# `stability_config.conf` — Grammar & Examples
 
-`stabilityConfigurationFiles` (plural) is a Compose Compiler 1.5.5+ DSL knob that points the compiler at one or more plain-text files listing types it should treat as stable. It is the right tool for marking third-party or Java types stable without scattering annotations across modules the team does not own.
+`stabilityConfigurationFiles` (Compose Compiler **1.5.5+**, plural `ListProperty`) points the compiler at plain-text files listing types to treat as stable without modifying unowned source. Companion to [stabilizing-compose-types](../SKILL.md).
 
-This file is **a contract**, not a magic spell (skydoves hot take #2). The compiler trusts every listed type to honor the stability contract: structural `equals`, no observable mutation that bypasses Snapshot. Listing a mutable type here causes silent missed recompositions — there is no warning, no crash, just stale UI.
+**Contract warning:** The compiler does not validate listed types. Listing a mutable type causes silent missed recompositions (stale UI, no warning or crash).
 
-## Wire-up
+## Gradle wire-up
 
 ```kotlin
-// build.gradle.kts (root or any compose module)
+// build.gradle.kts (module, subprojects { }, or convention plugin)
 composeCompiler {
     stabilityConfigurationFiles.add(
         rootProject.layout.projectDirectory.file("stability_config.conf")
@@ -15,46 +15,28 @@ composeCompiler {
 }
 ```
 
-The file path is conventionally `<root>/stability_config.conf`. The same file can be shared across all composable modules in a multi-module project — declare the `stabilityConfigurationFiles.add(...)` call in the root `build.gradle.kts` `subprojects { … }` block or in a convention plugin. Because `stabilityConfigurationFiles` is a `ListProperty`, you can `.add(...)` multiple files (e.g. one per feature module) and the compiler unions them.
+- Calling `.add(...)` multiple times unions all files.
+- **Legacy note:** singular `stabilityConfigurationFile = ...` is `@Deprecated`; use plural `stabilityConfigurationFiles.add(...)`.
 
-> **Footnote — legacy singular property.** Older docs and snippets show `stabilityConfigurationFile = file("stability_config.conf")` (singular `RegularFileProperty`). That property is `@Deprecated("Use the stabilityConfigurationFiles option instead")` in modern Compose Compiler Gradle plugin releases. It still works for now, but new code should use the plural `stabilityConfigurationFiles.add(...)` form above.
+## Grammar & resolution rules
 
-## Grammar
-
-```
-# Comments start with #. Empty lines are allowed.
-
-# 1. Single fully-qualified class
-java.time.LocalDateTime
-
-# 2. Single package — direct children only (one segment)
-com.example.data.*
-
-# 3. Package and all subpackages (recursive)
-com.example.data.**
-
-# 4. Generic class with bitmask — controls per-type-parameter influence
-com.example.GenericClass<*,_>
-# bit value `*` → this type parameter participates in stability inference
-# bit value `_` → this type parameter is ignored (treated as stable regardless)
-# bits read left-to-right matching the type parameter declaration order
+```text
+# Comments start with #. Blank lines allowed.
+java.time.LocalDateTime        # 1. Exact FQCN
+com.example.data.*             # 2. Direct children of one package segment
+com.example.data.**            # 3. Package + all subpackages recursively
+com.example.GenericClass<*,_>  # 4. Generic bitmask: * participates, _ ignored (left-to-right)
 ```
 
-### Pattern resolution rules
-
-- **Exact class names beat wildcards.** A line `com.example.data.User` beats a line `com.example.data.*`.
-- **Wildcards match by package only**, never by type-name prefix. `com.example.data.U*` is **not** valid.
-- **`*` is a single segment.** `com.example.*` matches `com.example.User` but NOT `com.example.sub.User`.
-- **`**` is recursive.** `com.example.**` matches `com.example.User` AND `com.example.sub.deep.Thing`.
-- **Generic bitmask is positional.** `Wrapper<*,_,*>` says: parameter 0 affects stability, parameter 1 does not, parameter 2 does. The compiler then queries the substituted types' own `$stable` for each `*` slot.
+- **Exact beats wildcard** (`com.example.data.User` beats `com.example.data.*`).
+- **Wildcards match packages only**, never type-name prefixes (`com.example.data.U*` is invalid).
+- **`*`** = one segment (`com.example.*` does not match `com.example.sub.User`); **`**`** = recursive.
+- **Generic bitmask is positional** and must match type-parameter count (`Pair<*,*>` not `Pair<*>`). Each `*` slot queries the substituted type's `$stable`.
 
 ## Worked examples
 
-### `java.time` — single classes
-
-The Java time types are immutable by design but separately compiled, so the inference falls through to `Stability.Unknown`. Whitelist the immutable subset:
-
 ```text
+# Immutable java.time subset (MUST NOT add mutable java.util.Date — use Instant)
 java.time.Instant
 java.time.LocalDate
 java.time.LocalDateTime
@@ -68,80 +50,38 @@ java.time.YearMonth
 java.time.MonthDay
 java.time.ZoneId
 java.time.ZoneOffset
+
+# Audited internal data package (record audit date; pair with CI stability checks)
+# Audited 2026-04: all data classes with val fields
+com.example.data.**
+
+# Generics with bitmask
+dagger.Lazy<*>                 # stability depends on T (bit 0 = *)
+com.example.cache.Cached<_,*>  # depends on VALUE only (bit 1 = *)
+com.example.token.Opaque<_>    # always stable regardless of T (bitmask 0b0)
 ```
 
-**MUST NOT** add `java.util.Date` to this list — it is mutable. Use `java.time.Instant` instead.
-
-### `kotlin.collections` — make List/Set/Map stable project-wide
+**`kotlin.collections` opt-in (use with caution):**
 
 ```text
-# Whitelist the read-only collection interfaces.
-# Contract: every call site MUST pass a truly immutable implementation.
+# Strong opt-in: every producer MUST NOT pass an aliased MutableList/Set/Map.
 kotlin.collections.List
 kotlin.collections.Set
 kotlin.collections.Map
 ```
 
-This is a **strong** opt-in. The compiler will now treat any `List<T>` parameter as stable iff `T` is stable. The contract: every producer in the codebase **MUST NOT** pass a `MutableList` cast as `List`. Any code that hands out an aliased mutable collection will silently miss recompositions when the underlying collection mutates.
+**Preferred:** use `kotlinx.collections.immutable` (`ImmutableList`/`Set`/`Map`) so the type system enforces immutability instead of a fragile team contract.
 
-**PREFERRED:** swap to `kotlinx.collections.immutable.ImmutableList` instead — the type system enforces immutability, no contract risk.
+## Caveats & checklist
 
-### Recursive package match — own internal data module
-
-```text
-# Stability whitelist for the entire `com.example.data` package tree.
-# Audited 2026-04: every class is data class with val fields.
-com.example.data.**
-```
-
-Use this when the team owns and audits the package. Add a comment recording when the audit ran. Pair with `../enforcing-stability-in-ci/SKILL.md` so a future PR adding a `var` field causes a CI failure.
-
-### Generic with bitmask — `dagger.Lazy` pattern
-
-`dagger.Lazy<T>` is a stable wrapper: `equals` is structural and the lazy value is itself the only field. Stability depends on `T`.
-
-```text
-# Lazy wrapper: stability depends on T (bit 0 = *).
-dagger.Lazy<*>
-```
-
-For a multi-arg generic where only the first parameter matters:
-
-```text
-# Wrapper<KEY, VALUE>: stability depends on VALUE only.
-com.example.cache.Cached<_,*>
-```
-
-For a wrapper that is always stable regardless of substituted types (e.g. an opaque token):
-
-```text
-com.example.token.Opaque<_>
-```
-
-### Combining with annotations
-
-Stability config and annotations are additive. A class annotated `@Immutable` does not need a config entry; a class listed in the config does not need an annotation. Use the config when the source is **not owned**; use the annotation when the source **is owned** so the contract sits next to the code that must honor it.
-
-## Caveats
-
-- **Silent misses.** The compiler does not validate that a config-listed type actually honors the stability contract. A mistyped FQCN simply matches nothing; a wrongly-listed mutable type silently causes stale UI. There is no diagnostic.
-- **Re-run reports after every change.** `composables.txt` will show the previously `unstable` parameters flip to `stable` — verify this. If the parameters are still `unstable`, the FQCN is wrong or the package wildcard is too narrow.
-- **CI gating recommended.** Skydoves' `compose-stability-analyzer` plugin (`./gradlew :app:stabilityCheck`) and the community `ComposeGuard` plugin both detect stability regressions on PRs. Pair stability config with CI so a teammate cannot silently break the contract.
-- **Multi-module sharing.** Declare the file in a convention plugin or `subprojects { composeCompiler { … } }` block; otherwise modules will diverge.
-- **Strong Skipping interaction.** Under Strong Skipping (Kotlin 2.0.20+), unstable types are compared by `===` instead of disabling skipping. Stability config still helps because `equals`-comparable parameters can re-skip on equal values from a fresh allocation; without the config, a freshly-allocated `LocalDateTime` with the same instant value will fail `===` and force recomposition.
-
-## Reading checklist
-
-1. Confirm the FQCN matches what `classes.txt` reports — copy/paste, do not hand-type.
-2. Prefer the narrowest pattern that does the job. `java.time.LocalDateTime` beats `java.**`.
-3. For generics, match the type-parameter count exactly. `Pair<*,*>` not `Pair<*>`.
-4. Add a comment with the date and rationale for every entry. Future maintainers need to know the audit basis.
-5. After editing, re-run the diagnostic skill to verify the entries took effect.
+- **Additive with annotations:** use annotations on owned source (keeps contract next to code) and config files on unowned/third-party types.
+- **Silent misses:** mistyped FQCNs silently match nothing; copy FQCNs directly from `classes.txt`, prefer narrowest patterns (`java.time.LocalDateTime` over `java.**`), and comment every entry with date + rationale.
+- **Re-run reports:** verify previously `unstable` params flip to `stable` in `composables.txt`.
+- **Strong Skipping (Kotlin 2.0.20+):** unstable types fall back to `===`, so freshly allocated equal values (e.g., `LocalDateTime`) still force recomposition without config; whitelisting restores `equals`-based skipping.
+- **CI gating:** pair config files with CI stability regression checks (`skydoves/compose-stability-analyzer` `./gradlew :app:stabilityCheck` or `ComposeGuard`) and share the config across modules via a convention plugin.
 
 ## See also
 
 - Android Developers — Fix stability: https://developer.android.com/develop/ui/compose/performance/stability/fix
-- Compose Compiler release notes: https://developer.android.com/jetpack/androidx/releases/compose-compiler
-- Ben Trengrove — New Ways of Optimizing Stability: https://medium.com/androiddevelopers/new-ways-of-optimizing-stability-in-jetpack-compose-038106c283cc
-- skydoves — compose-stability-inference (12-phase algorithm and bitmask catalog): https://github.com/skydoves/compose-stability-inference
-- skydoves — compose-stability-analyzer (CI plugin): https://github.com/skydoves/compose-stability-analyzer
+- skydoves/compose-stability-inference: https://github.com/skydoves/compose-stability-inference
+- skydoves/compose-stability-analyzer: https://github.com/skydoves/compose-stability-analyzer

@@ -1,8 +1,5 @@
-# Use Convention Plugins for Common Build Logic
-`use_convention_plugins`
+# Use Convention Plugins for Common Build Logic (`use_convention_plugins`)
 
-**Rule:** Put shared build logic in reusable convention plugins instead of duplicating configuration across build scripts.
+**Rule:** Extract duplicated build configuration into reusable convention plugins.
 
----
-
-- **Fix:** Extract to a precompiled script plugin in `build-logic/src/main/kotlin/` (e.g. `my.java-library.gradle.kts`), compose small plugins rather than one large one, and apply with `plugins { id("my.java-library") }`.
+**Fix (structural):** Create small, composable precompiled script plugins in `build-logic/src/main/kotlin/` (e.g. `my.java-library.gradle.kts`) and apply via `plugins { id("my.java-library") }`.

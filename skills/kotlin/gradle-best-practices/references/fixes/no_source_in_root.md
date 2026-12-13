@@ -1,8 +1,5 @@
-# Do Not Put Source Files in the Root Project
-`no_source_in_root`
+# Do Not Put Source Files in the Root Project (`no_source_in_root`)
 
-**Rule:** The root project should carry shared settings and conventions, not source. Put source in subprojects.
+**Rule:** Keep only shared settings/conventions in the root project; place source code in subprojects.
 
----
-
-- **Fix:** Create a subproject (e.g. `core/` or `lib/`), move `src/` into it, give it its own build script with the language plugin, and add `include("core")` to the settings file. Leave the root script with only shared configuration. Structural — plan first, move incrementally, keep the build green.
+**Fix (structural — plan & move incrementally):** Create a subproject (e.g. `core/`), move `src/` into it with its own build script and language plugin, add `include("core")` to settings, and keep the build green.

@@ -1,38 +1,17 @@
-# Wire lazy task outputs using `map` and `flatMap`
-`map_versus_flatmap`
+# Wire lazy task outputs using `map` and `flatMap` (`map_versus_flatmap`)
 
-**Rule:** Use `flatMap` to reach a `Provider`-typed output of a task and `map` to transform a value, keeping the dependency chain intact.
+**Rule:** Use `flatMap` to reach a `Provider`-typed task output (preserving task dependencies) and `map` to transform its value; declare producer outputs as annotated abstract properties (`@OutputFile RegularFileProperty`).
 
----
+**Don't:**
+```kotlin
+tasks.register<ConsumerTask>("bad") {
+    inputContent.set(generatorTask.map { it.outputFile.get().asFile.readText() })
+}
+```
 
-- **Fix:** `generatorTask.flatMap { it.outputFile }.map { it.asFile.readText() }`, with the producer's output declared as an annotated abstract getter (`@OutputFile abstract val outputFile: RegularFileProperty`).
-- **Don't:**
-
-  ```kotlin
-  val generatorTask = tasks.register<GeneratorTask>("generator") {
-      outputFile.set(layout.buildDirectory.file("eager-output.txt"))
-  }
-
-  tasks.register<ConsumerTask>("consumeEager") {
-      inputFile.set(generatorTask.flatMap { it.outputFile })
-      inputContent.set(generatorTask.map {
-          it.outputFile.get().asFile.readText()
-      })
-  }
-  ```
-
-- **Do:**
-
-  ```kotlin
-  val generatorTask = tasks.register<GeneratorTask>("generator") {
-      outputFile.set(layout.buildDirectory.file("output.txt"))
-  }
-
-  tasks.register<ConsumerTask>("consumeLazy") {
-      inputFile.set(generatorTask.flatMap { it.outputFile })
-      inputContent.set(
-          generatorTask.flatMap { it.outputFile }
-              .map { it.asFile.readText() }
-      )
-  }
-  ```
+**Do:**
+```kotlin
+tasks.register<ConsumerTask>("good") {
+    inputContent.set(generatorTask.flatMap { it.outputFile }.map { it.asFile.readText() })
+}
+```

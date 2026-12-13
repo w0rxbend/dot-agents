@@ -1,33 +1,15 @@
-# Avoid `afterEvaluate`
-`avoid_after_evaluate`
+# Avoid `afterEvaluate` (`avoid_after_evaluate`)
 
-**Rule:** Do not use `project.afterEvaluate {}` to configure tasks, wire properties, or react to plugin application.
+**Rule:** Never use `project.afterEvaluate {}` to configure tasks, wire properties, or react to plugins.
 
----
+**Fix:** Wire lazily via `Property<T>` / `Provider<T>` and react to plugins with `pluginManager.withPlugin("id") {}`.
 
-- **Fix:** Use lazy `Property<T>` / `Provider<T>` wiring so values are read at execution time, and `pluginManager.withPlugin("plugin-id") { }` to react to plugin application.
-- **Don't:**
+**Don't:**
+```kotlin
+afterEvaluate { the<AppInfoExtension>().appName.set("my-app") }
+```
 
-  ```kotlin
-  plugins {
-      id("java-library")
-      id("app-info-plugin")
-  }
-
-  afterEvaluate {
-      the<AppInfoExtension>().appName.set("my-app")
-  }
-  ```
-
-- **Do:**
-
-  ```kotlin
-  plugins {
-      id("java-library")
-      id("app-info-plugin")
-  }
-
-  appInfo {
-      appName.set("my-app")
-  }
-  ```
+**Do:**
+```kotlin
+appInfo { appName.set("my-app") }
+```

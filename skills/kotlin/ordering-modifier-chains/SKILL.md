@@ -1,6 +1,6 @@
 ---
 name: ordering-modifier-chains
-description: Use this skill to diagnose and fix Jetpack Compose Modifier ordering bugs — wrong paint region for background, wrong click area for clickable, wrong clipping for clip, wrong measurement for padding/size, surprising graphicsLayer scope. Covers the wrap-the-next-modifier mental model, the canonical pitfalls (padding vs background, clickable placement, clip before background, graphicsLayer placement), and why hoisting an entire Modifier chain via remember { Modifier.… } is rarely a real perf win because Compose already interns identical chains. Use when the developer asks "why does the click area extend past the visible button", "why is my background painted in the wrong place", "does Modifier order matter", "should I cache my Modifier chain", or reviews a diff that reorders modifiers.
+description: Diagnose and fix Jetpack Compose Modifier ordering bugs — wrong paint region for background, wrong click/ripple area for clickable, wrong clipping for clip, wrong measurement for padding/size, and surprising graphicsLayer scope. Covers the wrap-the-next-modifier mental model, canonical reorders (padding vs background, clickable placement, clip before background, graphicsLayer placement), and why hoisting a Modifier chain via remember { Modifier.… } is rarely a real perf win. Use when asked "why does the click area extend past the visible button", "why is my background painted in the wrong place", "does Modifier order matter", "should I cache my Modifier chain", or when reviewing diffs that reorder modifiers.
 license: Apache-2.0. See LICENSE for complete terms.
 metadata:
   author: Jaewoong Eum (skydoves)
@@ -16,215 +16,118 @@ metadata:
   - touch-target
 ---
 
-# Ordering Modifier Chains — Why `padding(8.dp).background(Red)` ≠ `background(Red).padding(8.dp)`
+# Ordering Modifier Chains
 
-Modifier order matters because each modifier wraps the next as a function. `Modifier.padding(8.dp).background(Red)` shrinks constraints first, so the background paints INSIDE the padded region — the surrounding 8 dp margin has no red. Conversely, `Modifier.background(Red).padding(8.dp)` paints red across the parent's full bounds before insetting the content. Wrong order is the most common Compose UI bug after missing keys. This skill teaches Claude how to read a chain top-to-bottom and reorder it correctly.
+Each modifier wraps everything **below** it as nested calls: `Modifier.a().b().c()` means `a(b(c))`. Top is outermost; bottom is closest to content.
 
-## When to use this skill
+## When to use / not use
 
-- The developer asks "why does the click area extend past the visible button?", "why is my ripple bouncing on the wrong shape?", "why is the background painted in the wrong area?", or "does `Modifier` order matter?".
-- A code review shows a chain like `Modifier.padding(...).clickable { }`, `Modifier.background(...).clip(...)`, or `Modifier.alpha(state.value).graphicsLayer { }`.
-- A button's tap target leaks into the surrounding padding, or the corner radius is not honored on the background.
-- A clip on a parent is failing to mask a child draw, or `graphicsLayer { alpha = 0.5f }` is half-applying to siblings.
-- The developer is considering hoisting a `Modifier` chain via `remember { Modifier.… }` "for perf".
+- **Use** for wrong background paint bounds, click/ripple area mismatch, unclipped corners, unexpected `padding`/`size` measurement, surprising `graphicsLayer` scope, or questions about caching `Modifier` chains via `remember`.
+- **Do NOT use** when chain order is right and the bug is a wrong-phase state read (see [deferring-state-reads](../deferring-state-reads/SKILL.md)), missing lazy keys (see [optimizing-lazy-layouts](../optimizing-lazy-layouts/SKILL.md)), or a legacy `Modifier.composed { }` custom modifier (migrate directly to `Modifier.Node`).
 
-## When NOT to use this skill
+## Observable-order modifiers
 
-- The chain order is correct and the symptom is elsewhere (state read in the wrong phase, missing keys in a lazy layout). Diagnose with `../../recomposition/deferring-state-reads/SKILL.md` or `../../lists/optimizing-lazy-layouts/SKILL.md` first.
-- The custom modifier itself is the problem (`composed { }` legacy, missing diff) → see `../migrating-to-modifier-node/SKILL.md`.
-- The question is whether to make a custom modifier — this skill assumes you already have a chain of built-ins and need to order them right.
+| Modifier | Position semantics (top-to-bottom) |
+|---|---|
+| `padding` | Subtracts inset from bounds passed to everything **below** it. |
+| `size` | Constrains bounds at its position in the chain. |
+| `background` | Paints across the bounds **at its position** in the chain. |
+| `clip` | Clips everything **below** it; anything above is unclipped. |
+| `clickable` | Hit-tests & ripples across the bounds **at its position** (includes modifiers **below** it; excludes outer modifiers **above** it). |
+| `graphicsLayer` | Wraps everything **below** it in a render layer (alpha, transforms, clip). Does **not** transform hit-test geometry. |
 
-## Prerequisites
+## Canonical patterns
 
-- Basic familiarity with `Modifier` composition vocabulary (`padding`, `background`, `clip`, `clickable`, `graphicsLayer`).
-- Compose UI any supported version — modifier ordering semantics have been stable since 1.0.
-- A real-device, release build for any final perf claim about hoisting (skydoves hot take #5: debug builds lie).
-
-## Workflow
-
-- [ ] **1. Identify the symptom precisely.** Match it to one of: paint region wrong, click / pointer area wrong, ripple bounds wrong, clip area wrong, padding measurement wrong, `graphicsLayer` scope wrong. Each maps to a specific reorder.
-
-- [ ] **2. Read the chain top-to-bottom — each modifier's effect applies to everything BELOW it.** Treat the chain as nested function calls: `Modifier.a().b().c()` means "a wraps (b wraps (c))". The top modifier is the outermost wrapper; the bottom modifier is closest to the content.
-
-- [ ] **3. Apply the canonical reorder for the symptom.** The patterns below cover the four most common cases (`padding` vs `background`, `clickable` placement, `clip` before `background`, `graphicsLayer` scope).
-
-- [ ] **4. Pay special attention to these modifiers — order is observable, not stylistic:**
-  - `clickable` — the pointer hit area is the bounds AT ITS POSITION in the chain. Anything ABOVE it (outer) is included; anything BELOW it (inner) is not.
-  - `clip` — clips everything BELOW it (inner). Anything ABOVE it is unclipped.
-  - `background` — paints across the bounds AT ITS POSITION in the chain.
-  - `padding` — subtracts from the available space passed to everything BELOW it.
-  - `graphicsLayer` — wraps everything BELOW it in a render layer (alpha, transforms, clipping all apply to the subtree under it).
-
-- [ ] **5. Decide on touch-target accessibility.** Material's 48dp minimum touch target is achieved by placing `clickable` ABOVE the visual padding so the padded area is tappable. The trade-off: ripples will also fire in the padding. For visual-area-only clicks, `clickable` goes BELOW `padding`.
-
-- [ ] **6. Resist hoisting a `Modifier` chain via `remember` "for perf".** Compose already interns structurally-equal `Modifier` chains internally; `remember { Modifier.fillMaxWidth().padding(16.dp) }` is a micro-optimization that rarely shows up in a profile. **MUST NOT** add such a `remember` without first proving with a `FrameTimingMetric` benchmark that the unhoisted chain measurably regresses. See `../../lists/optimizing-lazy-layouts/SKILL.md` for the broader allocation-in-items lambda discussion.
-
-## Patterns
-
-### Pattern: background OUTSIDE vs INSIDE padding
+### 1. `background` vs `padding`
 
 ```kotlin
-// WRONG (when the intent is "padded box with red fill")
-Box(Modifier.padding(8.dp).background(Color.Red))
-// WRONG because: padding is applied first; background then paints across the inner (padded) bounds — the result is a smaller red region, with no red in the padded margin. If the design intent was "red card with 8dp internal padding", red is on the wrong side of the padding.
-```
+// WRONG (intent: red card with 8dp internal padding)
+Box(Modifier.padding(8.dp).background(Color.Red)) // paints only inside the inset; 8dp margin stays uncolored
 
-```kotlin
-// RIGHT — red fills the box; content is inset by 8dp.
+// RIGHT — red fills full box; content is inset 8dp
 Box(Modifier.background(Color.Red).padding(8.dp)) { /* content */ }
 ```
 
-The reverse is also a valid composition — but only when the developer specifically wants the red to NOT extend into the surrounding padding (e.g. a small inner badge). Default to `background → padding` for "card with internal padding".
+Use `padding → background` only when you intentionally want an uncolored outer margin (e.g., an inner badge).
 
-### Pattern: clickable ABOVE vs BELOW padding (touch target vs visual area)
+### 2. `clickable` vs `padding` (visual area vs 48dp touch target)
 
 ```kotlin
-// WRONG (when the click should fire only on the visible icon)
+// WRONG (intent: click fires only on visible icon, not in outer padding)
+Box(Modifier.clickable { onTap() }.padding(16.dp)) // clickable wraps padding; taps/ripples fire in the 16dp inset
+
+// RIGHT — click fires only on inner visible area
 Box(Modifier.padding(16.dp).clickable { onTap() })
-// WRONG because: clickable's hit region is its position in the chain — and at this position, the bounds INCLUDE the padding. Taps in the padding fire onTap and ripple bounces past the visible icon.
-```
 
-```kotlin
-// RIGHT — click only fires on the visible content area.
-Box(Modifier.clickable { onTap() }.padding(16.dp))
-```
-
-```kotlin
-// RIGHT — accessibility 48dp touch target: extend the tap area into the padding intentionally.
+// RIGHT — Material 48dp touch target sandwich: outer spacing unclickable, visual padding clickable
 Box(
     Modifier
-        .padding(8.dp)            // outer spacing
-        .clickable { onTap() }    // tap fires across the next size step
-        .padding(16.dp)           // visual padding inside the tap area
+        .padding(8.dp)          // outer spacing (not tappable)
+        .clickable { onTap() }  // hit area includes inner padding below
+        .padding(16.dp)         // visual padding inside tap target
 )
 ```
 
-The 48dp minimum touch target (Material) is achieved by deliberately placing `clickable` so that it sits OUTSIDE the visual padding but INSIDE any external spacing. Pick whichever matches the design intent — neither order is "more correct"; they describe different products.
-
-### Pattern: clip BEFORE vs AFTER background
+### 3. `clip` before `background` (or atomic `background(color, shape)`)
 
 ```kotlin
-// WRONG (rounded card with red fill)
+// WRONG — background paints square bounds; clip only affects children below
 Box(Modifier.background(Color.Red).clip(RoundedCornerShape(8.dp)))
-// WRONG because: background paints first across square bounds; clip then applies to children only. The red rectangle is unclipped — corners stay square.
-```
 
-```kotlin
-// RIGHT — clip wraps the background, so the red is rounded.
+// RIGHT — clip wraps background
 Box(Modifier.clip(RoundedCornerShape(8.dp)).background(Color.Red))
-```
 
-For modifiers that combine clip + background semantics, `Modifier.background(color = ..., shape = ...)` does both in one node and avoids the ordering question:
-
-```kotlin
-// RIGHT — single modifier handles shape clipping and fill atomically.
+// PREFERRED — single node handles shape clip + fill atomically
 Box(Modifier.background(Color.Red, RoundedCornerShape(8.dp)))
 ```
 
-### Pattern: graphicsLayer wraps everything BELOW it
+### 4. `graphicsLayer` scope and hit-test surprise
 
 ```kotlin
-// RIGHT — alpha applies to the entire subtree (background + content).
-Box(
-    Modifier
-        .graphicsLayer { alpha = 0.5f }
-        .background(Color.Red)
-        .padding(8.dp)
-) { Text("Half-faded card") }
+// WRONG — alpha fades content only; background above stays opaque
+Box(Modifier.background(Color.Red).padding(8.dp).graphicsLayer { alpha = 0.5f }) { Text("Card") }
+
+// RIGHT — layer wraps entire visual unit (background + ripple + content)
+Box(Modifier.graphicsLayer { alpha = 0.5f }.clickable { onTap() }.background(Color.Red).padding(8.dp)) { Text("Card") }
 ```
+
+`graphicsLayer` transforms (translation, scale, rotation) do **not** alter `clickable` hit-test geometry — hit-testing stays on laid-out pre-transform bounds. Use `Modifier.pointerInput { }` with explicit hit-testing for transformed hit areas. See [deferring-state-reads](../deferring-state-reads/SKILL.md) for draw-phase reads.
+
+### 5. `size` vs `padding`
 
 ```kotlin
-// WRONG — alpha only fades the content; background is fully opaque.
-Box(
-    Modifier
-        .background(Color.Red)
-        .padding(8.dp)
-        .graphicsLayer { alpha = 0.5f }
-) { Text("Surprising opacity") }
-// WRONG because: graphicsLayer wraps only what's below it; the background painted above is not in its layer.
+Box(Modifier.size(100.dp).padding(8.dp)) // 100dp box, 8dp inner padding -> 84dp content
+Box(Modifier.padding(8.dp).size(100.dp)) // 100dp content + 8dp outer margin -> 116dp total
 ```
 
-This is the most common "why is my fade weird" bug after wrong-phase animation reads. Place `graphicsLayer` at (or near) the top of the chain when the intent is "fade this entire visual unit".
-
-### Pattern: clickable inside graphicsLayer (the hit-test surprise)
+### 6. Hoisting `Modifier` chains via `remember`
 
 ```kotlin
-// RIGHT — graphicsLayer { } wraps clickable; ripple is captured into the layer.
-Box(
-    Modifier
-        .graphicsLayer { alpha = 0.9f }
-        .clickable { onTap() }
-        .padding(16.dp)
-)
+// Usually unnecessary — Compose already interns structurally-equal Modifier chains
+val rowModifier = remember { Modifier.fillMaxWidth().padding(16.dp) }
 ```
 
-`graphicsLayer` does NOT change hit-test geometry — `clickable` hit-tests against its own position in the chain, regardless of whether a `graphicsLayer` is wrapping it. If the `graphicsLayer` applies a transform (translation, scale, rotation), the hit test follows the laid-out (pre-transform) bounds; `Modifier.pointerInput { }` with explicit hit testing is required for transformed hit-tests. Cross-reference `../../recomposition/deferring-state-reads/SKILL.md` for the wider phase discussion.
+Inline `Modifier.fillMaxWidth().padding(16.dp)` produces an `equals`-compatible chain. Hoisting saves at most one tiny allocation per item per recomposition and rarely moves `FrameTimingMetric` (see [optimizing-lazy-layouts](../optimizing-lazy-layouts/SKILL.md)).
 
-### Pattern: hoisting a Modifier chain — usually not a win
+## Rules
 
-```kotlin
-// OK but rarely necessary
-@Composable
-fun SnackList(snacks: ImmutableList<Snack>) {
-    val rowModifier = remember { Modifier.fillMaxWidth().padding(16.dp) }
-    LazyColumn {
-        items(snacks, key = { it.id }) { snack -> SnackRow(snack, rowModifier) }
-    }
-}
-```
-
-```kotlin
-// Equally fine in practice
-@Composable
-fun SnackList(snacks: ImmutableList<Snack>) {
-    LazyColumn {
-        items(snacks, key = { it.id }) { snack ->
-            SnackRow(snack, Modifier.fillMaxWidth().padding(16.dp))
-        }
-    }
-}
-```
-
-Compose interns structurally-equal `Modifier` chains. The two snippets above produce the same `equals`-compatible chain at every item position. Hoisting via `remember` saves at most a single allocation per item per recomposition — measurable in synthetic micro-benchmarks, invisible in `FrameTimingMetric` on real surfaces. **MUST NOT** add the `remember` line "for perf" without a `FrameTimingMetric` regression to point at. See `../migrating-to-modifier-node/SKILL.md` for the much bigger win — fixing a `Modifier.composed { }` factory.
-
-### Pattern: padding then size — the unmeasurable order
-
-```kotlin
-// Both compile; both are valid; they mean different things.
-Box(Modifier.size(100.dp).padding(8.dp))   // 100dp box, 8dp inner padding → 84dp content area
-Box(Modifier.padding(8.dp).size(100.dp))   // 100dp content area, 8dp outer margin → 116dp total
-```
-
-`size` constrains the bounds at its position in the chain; `padding` subtracts from the available space passed to everything below. Read top-to-bottom: the order describes the layout, it does not "do the same thing in a different order".
-
-## Mandatory rules
-
-- **MUST** read modifier chains top-to-bottom and reason about each modifier as a wrapper around everything below it.
-- **MUST** place `clickable` AFTER `padding` (padding then clickable, where clickable is below padding in the chain) when the click should be the visible area only. Place `clickable` BEFORE `padding` when the design requires the padded area to be tappable (Material 48dp touch target).
-- **MUST** place `clip` BEFORE `background` to clip the background paint. Or use `Modifier.background(color, shape)` to avoid the ordering question entirely.
-- **MUST** place `graphicsLayer` near the top of the chain when its transforms / alpha must apply to the whole visual unit (including the background).
-- **MUST NOT** hoist a `Modifier` chain via `remember { Modifier.… }` solely "for perf" without a `FrameTimingMetric` regression to point at — Compose already interns identical chains and the saved allocation rarely shows up in a profile.
-- **MUST NOT** add a `Modifier.composed { }` factory to "fix" an ordering issue. If a custom modifier needs to be in a specific position, it can be a `Modifier.Node` directly. See `../migrating-to-modifier-node/SKILL.md`.
-- **PREFERRED:** explicit `padding → clickable → padding` sandwich for tappable items where accessibility (48dp minimum) is the goal — outer spacing, the clickable area sized to include the visual padding, and inner padding for the content.
-- **PREFERRED:** `Modifier.background(color = ..., shape = ...)` over the `clip(shape).background(color)` pair when both are needed.
+- **MUST** read modifier chains top-to-bottom as nested wrappers.
+- **MUST** place `padding` before `clickable` for visual-area-only taps, or `clickable` before `padding` (or the `padding → clickable → padding` sandwich) for Material 48dp touch targets.
+- **MUST** place `clip` before `background`, or **PREFER** `Modifier.background(color, shape)`.
+- **MUST** place `graphicsLayer` near the top of the chain when alpha/transforms must apply to the whole visual unit.
+- **MUST NOT** hoist a `Modifier` chain via `remember` "for perf" without proving a regression via `FrameTimingMetric` in a **release + R8 + real device** benchmark (debug builds lie).
+- **MUST NOT** introduce `Modifier.composed { }` to work around ordering; implement a `Modifier.Node` directly.
 
 ## Verification
 
-- [ ] The painted region (background, border) matches the design intent — no surprise red bleed past the corner radius, no red inside an unintended padding margin.
-- [ ] The click / ripple area matches the design intent — taps in the padding fire (or do not fire) deliberately, not by accident.
-- [ ] `clip` masks every layer below it; clipped corners look right on every theme.
-- [ ] `graphicsLayer { alpha = ... }` (or `scaleX`, `rotationZ`, etc.) affects the intended subtree only; background and content fade together when expected.
-- [ ] For any hoisted `Modifier` chain, a `FrameTimingMetric` macrobenchmark in **release + R8 + real device** shows a measurable improvement vs the unhoisted version. If not, drop the `remember`.
-- [ ] No `Modifier.composed { }` was added to work around a chain-order question (re-grep the module).
+- [ ] Background, border, clip corners, and `graphicsLayer` opacity/transforms cover the exact intended bounds.
+- [ ] Tap target and ripple match design intent (including 48dp accessibility targets where required).
+- [ ] Any hoisted `Modifier` chain is backed by a release + R8 + real-device `FrameTimingMetric` win; otherwise drop `remember`.
+- [ ] No `Modifier.composed { }` was added.
 
 ## References
 
 - Android Developers — Modifiers: https://developer.android.com/develop/ui/compose/modifiers
-- Android Developers — Custom modifiers (Modifier.Node): https://developer.android.com/develop/ui/compose/custom-modifiers
+- Android Developers — Custom modifiers (`Modifier.Node`): https://developer.android.com/develop/ui/compose/custom-modifiers
 - Android Developers — Graphics modifiers: https://developer.android.com/develop/ui/compose/graphics/draw/modifiers
 - Android Developers — Phases of Jetpack Compose: https://developer.android.com/develop/ui/compose/phases
-- Android Developers — Performance overview: https://developer.android.com/develop/ui/compose/performance
-- Ben Trengrove — Debugging recomposition: https://medium.com/androiddevelopers/jetpack-compose-debugging-recomposition-bfcf4a6f8d37
-- Chris Banes — Compose performance tag: https://chrisbanes.me/tags/jetpack-compose-performance/
-- skydoves — 6 Jetpack Compose Guidelines: https://medium.com/proandroiddev/6-jetpack-compose-guidelines-to-optimize-your-app-performance-be18533721f9
-- skydoves — compose-performance hub: https://github.com/skydoves/compose-performance

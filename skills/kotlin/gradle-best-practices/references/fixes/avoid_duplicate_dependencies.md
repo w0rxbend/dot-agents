@@ -1,32 +1,18 @@
-# Avoid Redundant Dependency Declarations
-`avoid_duplicate_dependencies`
+# Avoid Redundant Dependency Declarations (`avoid_duplicate_dependencies`)
 
-**Rule:** Do not declare the same module more than once, or in two configurations where one already implies the other.
+**Rule:** Do not declare the same module twice or in two configurations where one implies the other.
 
----
+**Fix:** Keep the single declaration with the widest correct scope (`api` over `implementation`) and delete duplicates.
 
-- **Fix:** Keep the single declaration with the widest correct scope (`api` wins over `implementation` for a module exposed in the public API) and delete the rest.
-- **Don't:**
+**Don't:**
+```kotlin
+dependencies {
+    api("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.0")
+}
+```
 
-  ```kotlin
-  plugins {
-      `java-library`
-  }
-
-  dependencies {
-      api("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.0")
-      implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.0")
-  }
-  ```
-
-- **Do:**
-
-  ```kotlin
-  plugins {
-      `java-library`
-  }
-
-  dependencies {
-      api("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.0")
-  }
-  ```
+**Do:**
+```kotlin
+dependencies { api("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.0") }
+```

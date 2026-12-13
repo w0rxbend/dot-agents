@@ -1,8 +1,5 @@
-# Use Kotlin DSL
-`use_kotlin_dsl`
+# Use Kotlin DSL (`use_kotlin_dsl`)
 
-**Rule:** Prefer the Kotlin DSL (`build.gradle.kts`, `settings.gradle.kts`) over the Groovy DSL for type safety and IDE support.
+**Rule:** Prefer Kotlin DSL (`.gradle.kts`) over Groovy DSL for type safety and IDE support.
 
----
-
-- **Fix:** Migrate the script to `.gradle.kts`. This is a structural fix — describe the plan and convert incrementally, one script at a time, confirming the build still succeeds after each.
+**Fix (structural — plan & confirm first):** Migrate incrementally, one script at a time, verifying the build stays green after each script.

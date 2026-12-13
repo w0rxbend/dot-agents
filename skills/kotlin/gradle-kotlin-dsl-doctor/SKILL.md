@@ -1,6 +1,6 @@
 ---
 name: gradle-kotlin-dsl-doctor
-description: Generate, debug, and repair Kotlin + Spring Gradle builds with minimal, compatible changes. Use when `build.gradle.kts` or `settings.gradle.kts` is failing, plugins or toolchains are incompatible, dependency management is drifting from the Spring Boot BOM, test or runtime classpaths are broken, or a Kotlin DSL patch must be safe and incremental.
+description: Debug and repair Kotlin + Spring Gradle Kotlin DSL builds (`build.gradle.kts`, `settings.gradle.kts`) with minimal compatible diffs. Use for failing Gradle tasks, plugin/JDK toolchain mismatches, Spring Boot BOM drift, KAPT/KSP/compiler-plugin issues, or broken classpaths; for full build audits use `gradle-best-practices`.
 metadata:
   short-description: "Repair Kotlin/Spring builds safely"
   author: Kotlin
@@ -9,111 +9,38 @@ metadata:
 
 # Gradle Kotlin DSL Doctor
 
-Source mapping: Tier 1 critical skill derived from `Kotlin_Spring_Developer_Pipeline.md` (`SK-04`).
-
-## Mission
-
-Stabilize the build with the smallest defensible change.
-Treat Gradle problems as compatibility and model problems, not only syntax problems.
-
 ## Read First
+`settings.gradle.kts`, root/module `build.gradle.kts`, `gradle.properties`, `gradle/libs.versions.toml` (or catalogs), `gradle-wrapper.properties`, and exact failing task output.
 
-- `settings.gradle.kts`
-- root and module `build.gradle.kts`
-- `gradle.properties`
-- `gradle/libs.versions.toml` or other version catalogs
-- `gradle-wrapper.properties`
-- the exact Gradle output from the failing task
+## Diagnostic Workflow
+1. Locate the failing task, first meaningful error line, and stage (plugin resolution, dependency resolution, compile, test, packaging).
+2. Classify root cause: plugin resolution/version mismatch, Kotlin DSL syntax/type-safe accessor, dependency/BOM conflict, JDK toolchain/target mismatch, source-set/test runtime, compiler plugin (`plugin.spring`, `plugin.jpa`, KAPT, KSP), or task wiring/multi-module convention.
+3. Identify version authority per layer (wrapper, `pluginManagement`, plugins, Spring Boot BOM/`platform`, version catalog, convention plugins, module overrides) to stop recurring drift.
+4. Inherit compatible versions from the Spring Boot BOM—remove unnecessary explicit versions before adding new ones.
+5. Patch the narrowest file (module-local over global rewrite), preserving catalogs, convention plugins, and build logic; explain the dependency graph if multi-module.
+6. Verify with the smallest proving command before full build.
 
-## Classify The Failure
-
-Classify the problem before editing anything:
-
-- plugin resolution or plugin version mismatch
-- Kotlin DSL syntax or type-safe accessor issue
-- dependency resolution or BOM conflict
-- JDK toolchain or target mismatch
-- source set or test runtime misconfiguration
-- compiler plugin problem such as `plugin.spring`, `plugin.jpa`, KAPT, or KSP
-- task wiring or multi-module convention issue
-
-## Work Sequence
-
-1. Identify the failing task and the first meaningful error line.
-2. Determine whether the breakage is in plugin resolution, dependency resolution, compilation, test execution, or packaging.
-3. Extract the current version authorities:
-   - Spring Boot plugin
-   - Kotlin plugin
-   - Gradle wrapper
-   - JDK toolchain
-   - version catalog or convention plugin
-4. Verify whether the project should inherit versions from the Spring Boot BOM instead of declaring them manually.
-5. Patch the narrowest file possible. Prefer module-local fixes over global rewrites.
-6. Recommend the smallest verification command that proves the fix before running the full build.
-
-## Kotlin And Spring Checks
-
-- Verify `kotlin("plugin.spring")` when Spring-managed classes rely on proxies.
-- Verify `kotlin("plugin.jpa")` when JPA entities are present.
-- Verify JVM target and Java toolchain alignment.
-- Verify `kotlin-reflect`, serialization, and coroutine libraries align with the Kotlin version in use.
-- Verify whether annotation processing should use KAPT or KSP in this project.
-
-## Preferred Fix Style
-
-- Remove unnecessary explicit versions before adding new ones.
-- Let the Spring Boot BOM manage compatible dependency versions whenever possible.
-- Prefer small diffs over full-file replacement.
-- Preserve existing conventions such as version catalogs, convention plugins, or build logic modules.
-- If a fix spans several modules, explain the dependency graph that forces it.
-
-## Advanced Build Diagnostics
-
-- Distinguish dependency declaration problems from variant-selection problems. A dependency can exist and still resolve the wrong JVM target, classifier, or capability.
-- Check whether the repo uses `platform(...)` or `enforcedPlatform(...)` in addition to the Spring Boot BOM. That changes how conflict resolution behaves.
-- Check whether the real plugin source of truth is `pluginManagement`, a version catalog, or a convention plugin rather than the module build file.
-- Check whether the Boot plugin is applied to library modules that should publish plain jars instead of executable jars.
-- Check configuration-cache compatibility if the project is trying to use it. Eager task access and mutable global state in custom build logic often explain strange Gradle behavior.
-- Check whether KAPT, KSP, code generation, or source-set wiring requires generated-source directories or task ordering that is currently missing.
-- Check dependency locking, verification metadata, or repository policy files before suggesting new repositories or version changes.
-- Check test fixtures, included builds, and composite builds when inter-module dependencies behave differently in IDE and CI.
-
-## Expert Heuristics
-
-- Prefer explaining which layer owns a version: wrapper, plugin, platform, version catalog, or module override. This avoids repeated drift after the immediate fix.
-- If the build fails only in CI, compare wrapper version, JDK vendor, `org.gradle.jvmargs`, configuration cache flags, and repository credentials before touching dependency declarations.
-- If a custom task or plugin breaks under a new Gradle version, isolate that change from ordinary dependency or Kotlin compiler fixes.
-- If the build uses dependency substitution or included builds, verify whether the resolved artifact is local source or published binary before diagnosing API mismatches.
-
-## Output Contract
-
-Return these sections:
-
-- `Root cause`: what is broken and at which stage of the build.
-- `Minimal patch`: the exact Gradle change to make.
-- `Why this works`: the compatibility rule or Gradle model fact behind the patch.
-- `Verification`: one or more commands in increasing confidence order.
-- `Follow-up risk`: only if the fix unblocks the build but leaves technical debt behind.
+## Kotlin, Spring & Build-Model Checks
+- Verify `kotlin("plugin.spring")` (proxies), `kotlin("plugin.jpa")` (entities), JVM target/Java toolchain alignment, `kotlin-reflect`/serialization/coroutines aligned with Kotlin, and KAPT vs. KSP (including generated-source dirs and task ordering).
+- Separate declaration errors from variant-selection errors (wrong JVM target, classifier, capability).
+- Check `platform(...)` vs. `enforcedPlatform(...)` alongside the Spring Boot BOM (alters conflict resolution).
+- Ensure Spring Boot plugin is not applied to library modules publishing plain jars instead of executable jars.
+- Check configuration-cache compatibility (eager task access, mutable global state in custom build logic).
+- Check dependency locking, verification metadata, and repo policies before changing repos or versions.
+- Check test fixtures, included/composite builds, and dependency substitution (local source vs. published binary).
+- CI-only failures: compare wrapper version, JDK vendor, `org.gradle.jvmargs`, config-cache flags, and repo credentials before touching dependencies; isolate custom plugin/task Gradle-upgrade breaks from dependency or Kotlin compiler fixes.
 
 ## Guardrails
-
-- Do not invent random dependency or plugin versions.
-- Do not rewrite Kotlin DSL into Groovy or Maven syntax.
-- Do not change unrelated modules just because they look similar.
-- Do not hide version conflicts with `force` or aggressive exclusions unless there is a strong, explicit reason.
-- Do not recommend clearing caches as the primary fix when the build model itself is wrong.
+- Never invent dependency/plugin versions, convert Kotlin DSL to Groovy/Maven, or edit unrelated modules.
+- Do not hide conflicts with `force` or aggressive exclusions without explicit justification.
+- Do not suggest cache clearing as a primary fix when the build model is wrong.
 
 ## High-Signal Commands
+`./gradlew help` · `./gradlew :module:compileKotlin` · `./gradlew dependencies` · `./gradlew dependencyInsight --dependency <artifact>` · `./gradlew build`
 
-Use these when the repository permits command execution:
-
-- `./gradlew help`
-- `./gradlew build`
-- `./gradlew :module:compileKotlin`
-- `./gradlew dependencies`
-- `./gradlew dependencyInsight --dependency <artifact>`
-
-## Quality Bar
-
-A good run of this skill leaves the build model clearer than before and produces a fix that survives CI.
-A bad run throws version guesses at the problem, rewrites too much, or ignores the Spring Boot compatibility model.
+## Output Contract
+- `Root cause`: breakage and build stage.
+- `Minimal patch`: exact Gradle diff.
+- `Why this works`: compatibility rule or Gradle model fact.
+- `Verification`: commands in increasing confidence order.
+- `Follow-up risk`: only if technical debt remains.

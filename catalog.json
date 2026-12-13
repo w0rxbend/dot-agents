@@ -358,7 +358,7 @@
       "collection": "shared",
       "source": "skydoves/compose-performance-skills",
       "license": "Apache-2.0",
-      "sha256": "18c7701e3ad7b6c1b75558ac785274b44098ec247e7ab79979cd8e3d00281176",
+      "sha256": "eec98160428a3746234c0c77b06a7956dee6c0b2c11c79aee995eb02735bc5fb",
       "local_globs": [
         "~/.agents/skills/auditing-compose-performance"
       ],
@@ -372,7 +372,7 @@
       "collection": "shared",
       "source": "skydoves/compose-performance-skills",
       "license": "Apache-2.0",
-      "sha256": "15e9bfc43aeee74e5fa2fb353d6293e7789fa9d363eae46495eb85f51646a4fc",
+      "sha256": "caa41c54317acef2a83ad37f4fbdbf1d8860d11e6b3bde96b60da47e0d79749b",
       "local_globs": [
         "~/.agents/skills/avoiding-subcomposition-pitfalls"
       ],
@@ -682,7 +682,7 @@
       "collection": "shared",
       "source": "skydoves/compose-performance-skills",
       "license": "Apache-2.0",
-      "sha256": "d88d539414cd3c4bbe204729251f8a19437a944bf9ec72385fe3af8107b6ce2f",
+      "sha256": "26d79f1dd3cb4aae810f72b33eac3bac13473e7ab383035ce0bb0e64b47c18dc",
       "local_globs": [
         "~/.agents/skills/choosing-derivedstateof"
       ],
@@ -824,7 +824,7 @@
       "collection": "shared",
       "source": "skydoves/compose-performance-skills",
       "license": "Apache-2.0",
-      "sha256": "93228836ed83450990e99a5e1c264b259fca2612cc015093d586b0546cbbe839",
+      "sha256": "a037a3992e2cc876eb8ffb1a79a07f863d32f7b78797bff6b5cee05d8ad6d8d9",
       "local_globs": [
         "~/.agents/skills/collecting-flows-safely"
       ],
@@ -1023,7 +1023,7 @@
       "collection": "shared",
       "source": "skydoves/compose-performance-skills",
       "license": "Apache-2.0",
-      "sha256": "0c44ea5093a3e53feef03151986fc58128ed3c526c9dbcfb5d1fc8b7cabcecbd",
+      "sha256": "e7f99c8e7d62afa19abebaaa57725cb3472480317e8382e977bf733651f578bd",
       "local_globs": [
         "~/.agents/skills/deferring-state-reads"
       ],
@@ -1263,7 +1263,7 @@
       "collection": "shared",
       "source": "Kotlin/kotlin-backend-agent-skills",
       "license": "MIT",
-      "sha256": "afd757267e2dcde64d67f3b002405fd0901bddbec34859819aec65bd84eb5dae",
+      "sha256": "01b3ee3dc83c56558ecc3529e84b14cf418f1ef07b568cfbb29d61e55aae3c23",
       "local_globs": [
         "~/.agents/skills/domain-decomposition-api-design-advisor"
       ],
@@ -1433,7 +1433,7 @@
       "collection": "shared",
       "source": "Kotlin/kotlin-backend-agent-skills",
       "license": "MIT",
-      "sha256": "ec2f7fe464ee26f685d2bdb4b376ef832a4c978c021080c81d302286459e40de",
+      "sha256": "816d5624a524ccccc6907637546d336bbefedc0414166092aecfee6b6b2e77d0",
       "local_globs": [
         "~/.agents/skills/error-model-validation-architect"
       ],
@@ -2301,7 +2301,7 @@
       "collection": "shared",
       "source": "gradle/gradle-skills",
       "license": "Apache-2.0",
-      "sha256": "8cbe70d486fa2c23f5b8bd6e17b6c138ec2287f6bd7428d511d21faf5ae393b5",
+      "sha256": "405130f07af5e057306337154c18bc1427cf490ab996706e181880696e48e007",
       "local_globs": [
         "~/.agents/skills/gradle-best-practices"
       ],
@@ -2315,7 +2315,7 @@
       "collection": "shared",
       "source": "Kotlin/kotlin-backend-agent-skills",
       "license": "MIT",
-      "sha256": "3f290ab3b5e6d7d6da1661c390e1ddc29576bd37813f5314b2cf568c032bfadf",
+      "sha256": "377ec6690f7daf75386f8bed6f79cbfd72ee8c164b2a02625db9cb28aeb3cc3d",
       "local_globs": [
         "~/.agents/skills/gradle-kotlin-dsl-doctor"
       ],
@@ -2329,7 +2329,7 @@
       "collection": "shared",
       "source": "gradle/gradle-skills",
       "license": "Apache-2.0",
-      "sha256": "4337c393a830b2e23102d37d08baa38a625af3ace0b41631b77d19a8d833c457",
+      "sha256": "9baf4686e78013abdf9340381659a4ac5b46239fbc5d24c578f5f2bd3dca9841",
       "local_globs": [
         "~/.agents/skills/gradle-wrapper-upgrade"
       ],
@@ -2669,7 +2669,7 @@
       "collection": "shared",
       "source": "mmiani/kotlin-kmp-claude-agent-skills",
       "license": "Apache-2.0",
-      "sha256": "7359c43e3937ab04a624ed1113fdadaf5d3a4d79ba4365afafa3c19db584ef1a",
+      "sha256": "4973e6555b1a1c2f62c1f8231b63cb0c8dcc15f1c50037b022a8178b54e8883a",
       "local_globs": [
         "~/.agents/skills/kotlin-build-kmp-gradle-governance"
       ],
@@ -2697,7 +2697,7 @@
       "collection": "shared",
       "source": "mmiani/kotlin-kmp-claude-agent-skills",
       "license": "Apache-2.0",
-      "sha256": "06753f15401be55424408f2cc04fc438ca6d871625d17f2d2abc170ee03dff0b",
+      "sha256": "dc6ecb92da9207653c37d329341b6e1975482bd1731e0d112263aa3c320de495",
       "local_globs": [
         "~/.agents/skills/kotlin-data-kmp-data-layer"
       ],
@@ -2725,7 +2725,7 @@
       "collection": "shared",
       "source": "Kotlin/kotlin-backend-agent-skills",
       "license": "MIT",
-      "sha256": "d326bc849d6189950c9e477fafaf3b88183bd604117e271a7010cdba25b3db54",
+      "sha256": "3d33a6c3a748d3e8f50a7d09a596635dbf9b68fff3fd06769a5a7410a782c1f3",
       "local_globs": [
         "~/.agents/skills/kotlin-idiomatic-refactorer-spring-aware"
       ],
@@ -2739,7 +2739,7 @@
       "collection": "shared",
       "source": "mmiani/kotlin-kmp-claude-agent-skills",
       "license": "Apache-2.0",
-      "sha256": "7f497f7c1a0043b58304a99f5e8df78b9a8668a8f5db6c6d88214256cbf23c0e",
+      "sha256": "dbf6d48ac7dc597a3f6ba7080010fd06e16d48ee3d1d59181b46bad65698d095",
       "local_globs": [
         "~/.agents/skills/kotlin-kmp-code-review"
       ],
@@ -2753,7 +2753,7 @@
       "collection": "shared",
       "source": "mmiani/kotlin-kmp-claude-agent-skills",
       "license": "Apache-2.0",
-      "sha256": "f35af06e9d3eaa62e56f45a27479585699d22e90d5885d340b514f15b9510500",
+      "sha256": "8badd4546ecadfe9e301a7bb0ddef3d3eda5b563e203c70a4bf4ad1d1a9d42f5",
       "local_globs": [
         "~/.agents/skills/kotlin-kmp-refactor-safety"
       ],
@@ -2781,7 +2781,7 @@
       "collection": "shared",
       "source": "mmiani/kotlin-kmp-claude-agent-skills",
       "license": "Apache-2.0",
-      "sha256": "0e00c8eb4a44df74a006b30b3e3aabcc576aeb3a65e8eaba0933931483fc98f1",
+      "sha256": "fda8f40db211b5634cd22a68f7c2fa87c997cc390a6f683ce9e5d797ae975b34",
       "local_globs": [
         "~/.agents/skills/kotlin-platform-kmp-bridges"
       ],
@@ -2795,7 +2795,7 @@
       "collection": "shared",
       "source": "mmiani/kotlin-kmp-claude-agent-skills",
       "license": "Apache-2.0",
-      "sha256": "268e457f741cf85a6f8b4b457b9375bf89114859318386c8ab6bfb5211260e4c",
+      "sha256": "b642d34f0c910d12ca7ffa4c145826c9fa5f41814534fca529343f9702bb5ec1",
       "local_globs": [
         "~/.agents/skills/kotlin-project-architecture-review"
       ],
@@ -2809,7 +2809,7 @@
       "collection": "shared",
       "source": "mmiani/kotlin-kmp-claude-agent-skills",
       "license": "Apache-2.0",
-      "sha256": "c5d5605dc93d222116243767377767568b78c4d2cdbc2926e552970e8a9565f2",
+      "sha256": "946fd68982e2e5e3d5e275a5af03d7a7d25da58b7b59a39ae9fef291af67ddec",
       "local_globs": [
         "~/.agents/skills/kotlin-project-modularization"
       ],
@@ -2823,7 +2823,7 @@
       "collection": "shared",
       "source": "mmiani/kotlin-kmp-claude-agent-skills",
       "license": "Apache-2.0",
-      "sha256": "0879300beafae06f9fadd354e159ea36efc1582f6b95a126e72b61517afbb0fd",
+      "sha256": "d6670ef144b7b066b5c9aee5a5019694edfcefc57090da6a6e6a14929338f908",
       "local_globs": [
         "~/.agents/skills/kotlin-project-state-management"
       ],
@@ -2837,7 +2837,7 @@
       "collection": "shared",
       "source": "mmiani/kotlin-kmp-claude-agent-skills",
       "license": "Apache-2.0",
-      "sha256": "6145d73e1b042482d8e06874d212bed2a22e4ac9af4a4927a521760172e12d70",
+      "sha256": "c075ba1d3b1f90a7d85ad4437ba9069238083618203943acb7ffcf3e594ebc5b",
       "local_globs": [
         "~/.agents/skills/kotlin-testing-kmp"
       ],
@@ -2851,7 +2851,7 @@
       "collection": "shared",
       "source": "mmiani/kotlin-kmp-claude-agent-skills",
       "license": "Apache-2.0",
-      "sha256": "aac02f29367a285fdf849cdc09d8309b9a2cf84eb17e301069eb4ff0a0325294",
+      "sha256": "d6e64e1e6a15c1cffcc9e735ebf7b8e1da3e72c7abd0f565d90018dc7aa8713f",
       "local_globs": [
         "~/.agents/skills/kotlin-ui-compose-multiplatform"
       ],
@@ -3766,7 +3766,7 @@
       "collection": "shared",
       "source": "skydoves/compose-performance-skills",
       "license": "Apache-2.0",
-      "sha256": "f5c0c6dc3b6dd1845c43245dccf299955c9ee0a92f987319eb35139d0207b7df",
+      "sha256": "e600f059acbc9133820cc603fda083b4876b3e8601be028d57281a981e45d4ec",
       "local_globs": [
         "~/.agents/skills/optimizing-lazy-layouts"
       ],
@@ -3780,7 +3780,7 @@
       "collection": "shared",
       "source": "skydoves/compose-performance-skills",
       "license": "Apache-2.0",
-      "sha256": "f7adf127f17d020d1d0a4610198899c194dac5d8d049f9b5a28f4ea25185b62e",
+      "sha256": "dca0d002eaf4c6941f12122cdac3aba4509d13eff847dc481ca2bafc1b743fe4",
       "local_globs": [
         "~/.agents/skills/ordering-modifier-chains"
       ],
@@ -3809,7 +3809,7 @@
       "collection": "shared",
       "source": "Kotlin/kotlin-backend-agent-skills",
       "license": "MIT",
-      "sha256": "b3827d2c000312cad5990cb0ba75f761ee7db607f5e30cbdb13ed46066a7d2d2",
+      "sha256": "25e815b4486834004a459d85474bd6cfb03b0f504ac7c62e9080cedeb762a1f9",
       "local_globs": [
         "~/.agents/skills/performance-concurrency-advisor"
       ],
@@ -4653,7 +4653,7 @@
       "collection": "shared",
       "source": "skydoves/compose-performance-skills",
       "license": "Apache-2.0",
-      "sha256": "fa441b4e7a4ee7eb668acbe1f32e26cfd42a1aa91e3ebb3bb578432daa694ccf",
+      "sha256": "314662941b0e46925c24becdb988eaec465ed0dc9c419e480f2655d986baab57",
       "local_globs": [
         "~/.agents/skills/stabilizing-compose-types"
       ],
@@ -4741,7 +4741,7 @@
       "collection": "shared",
       "source": "Kotlin/kotlin-backend-agent-skills",
       "license": "MIT",
-      "sha256": "97cf9dd2f70d1d16c1b43e8661134a90d64ee487d410e50a26eed2d17b362e4a",
+      "sha256": "abdfb87b6fe256d7b3be920d4572d716ef9eb5f51ce9793461f8dd7d28fe602f",
       "local_globs": [
         "~/.agents/skills/test-suite-builder"
       ],
@@ -4827,7 +4827,7 @@
       "collection": "shared",
       "source": "skydoves/compose-performance-skills",
       "license": "Apache-2.0",
-      "sha256": "ea82f290a890603fc6ea126b4c15502fee9300d7635cd8b499688fd07f6bc05c",
+      "sha256": "44dfc77f4f5bdc1d62fb4fb8fb7d41d479b1db8479979cb1413ef507b90acd91",
       "local_globs": [
         "~/.agents/skills/understanding-stability-inference"
       ],
@@ -4869,7 +4869,7 @@
       "collection": "shared",
       "source": "skydoves/compose-performance-skills",
       "license": "Apache-2.0",
-      "sha256": "4a2d8885fce0af403b1c49c5009e63bcda786bccd7c7fb2efe35b03d98bba67c",
+      "sha256": "362b6d983d2381b7bc686d2d7c097cf4050ba607aa620957dc06e400b0a3a0af",
       "local_globs": [
         "~/.agents/skills/using-efficient-effects"
       ],
@@ -4925,7 +4925,7 @@
       "collection": "shared",
       "source": "skydoves/compose-performance-skills",
       "license": "Apache-2.0",
-      "sha256": "8d6545c57d27a8f5a7d615640988f35dd193ab4dc3d9e8ed129565a4943625a4",
+      "sha256": "03b7ced8e7eb912cf72068eb2830d77ca2edae34c77bb83be62195c658a7b709",
       "local_globs": [
         "~/.agents/skills/using-strong-skipping-correctly"
       ],

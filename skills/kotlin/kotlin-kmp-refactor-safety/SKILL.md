@@ -8,103 +8,29 @@ metadata:
   version: "1.1.0"
 ---
 
-# KMP Refactor Safety Skill
+# KMP Refactor Safety
 
-Use this skill when the task is primarily a refactor, migration, reliability hardening, or architectural cleanup of existing code (not a greenfield feature).
-This skill is about **change discipline** and **reviewability**, not system architecture itself. Pair it with your architecture/style/testing skills as needed.
+Change discipline and reviewability for KMP refactors, migrations, reliability hardening, and cleanup (not greenfield features; pair with architecture/style/testing skills). Goal: minimal diff surface, safe review/merge, zero competing implementations, regression resistance.
 
-## Primary objective
+## Non-Negotiables
 
-Deliver refactors that are:
-- minimal in surface area
-- safe to review and merge
-- free of parallel/competing implementations
-- regression-resistant (tests + observability)
+1. **Scope control**: Touch only required files; no opportunistic rewrites, reformatting, renaming, unrelated cleanup, or broad mechanical diffs unless requested.
+2. **No parallel implementations**: Never leave old and new paths active simultaneously. End state: old path deleted, OR gated behind a **feature flag** with explicit removal plan (TODO + tracking issue). Move SSOT ownership once and rewire callers deterministically.
+3. **Preserve public contracts**: Keep interfaces, model shapes, routes/endpoints, and config surfaces stable. If breaking is required: update all call sites in the same change-set, document in PR/release notes, and add compatibility/intent tests.
+4. **Phased rollout**: (1) **Foundation** — add new abstraction (manager/store/service) wired with zero behavior change -> (2) **Adoption** — migrate call sites incrementally -> (3) **Lock-in** — delete old path or gate default-off, make new path default -> (4) **Cleanup** — delete dead code, consolidate config. Never ship an unflagged ambiguous half-state.
+5. **Redacted observability**: Log/measure edge-case transitions (auth, payments, retries, background/foreground, webhooks, state restore). Never log secrets (tokens, passwords, codes, PII); emit only booleans/branch decisions, status codes, op names, and hashed/truncated IDs (e.g., last 4 chars); keep logs production-safe or disableable.
+6. **Tests included**: Add unit tests (pure logic, transitions, mappers) and regression tests for the motivating failure mode covering success, failure, and concurrency/race paths (mutex, retry, idempotency) with deterministic inputs/assertions.
+7. **Idempotency & re-entrancy**: Repeating events (callbacks, deep links, webhooks, background resume) must handle duplicates safely, validate inputs before side effects, and allow retries without corrupting state.
+8. **Compatibility & migration safety**: Gate risky behavior changes via versioning/flags; centralize data/config migrations in one place; for data-shape changes, define a transitional support window and rollback strategy (or non-destructive migration).
+9. **Performance & resource safety**: Avoid new hot-path disk/network reads (e.g., per-request storage reads); cache with explicit invalidation when correctness needs it; bound retries (max 1 retry unless specified) and prevent loops.
+10. **PR hygiene**: Small coherent commits, avoid unnecessary block reordering, include PR notes: **What changed**, **Why**, **How to test**, **Flags/migration steps**, **Rollback plan** (if relevant).
 
-## Non-negotiables
+## Quick Refactor Checklist
 
-### 1) Scope control (no opportunistic rewrites)
-- Touch only files required to achieve the goal.
-- Do not reformat, rename, or “clean up” unrelated code.
-- Avoid broad mechanical changes unless explicitly requested.
-- Keep diffs small and intention-revealing.
-
-### 2) No parallel implementations
-- Do not introduce a new pattern while leaving the old pattern active.
-- End state must be one of:
-  - old path removed, OR
-  - old path gated behind a **feature flag** with a clear removal plan (explicit TODO + tracking issue).
-- Avoid duplicate sources of truth. If ownership must move, move it once and rewire callers deterministically.
-
-### 3) Preserve public contracts unless required
-- Keep public APIs stable (interfaces, model shapes, routing/public endpoints, configuration surface).
-- If a contract must change:
-  - update all call sites in the same change-set
-  - document the breaking change in PR notes/release notes
-  - add targeted tests proving compatibility and intent
-
-### 4) Refactor in safe phases
-Prefer this order:
-1. **Foundation**: introduce the new core abstraction (e.g., manager/store/service) and wire it without changing behavior.
-2. **Adoption**: migrate existing call sites incrementally to the new abstraction.
-3. **Lock-in**: remove the old path or gate it behind a flag (default off) and make the new path the default.
-4. **Cleanup**: delete dead code, consolidate configuration, reduce complexity.
-
-Never ship an ambiguous half-state where both old and new paths may run without a flag and clear routing.
-
-### 5) Observability (redacted)
-For flows prone to edge cases (auth, payments, retries, background/foreground, webhooks, state restoration):
-- add logs/metrics around transitions and decisions
-- never log secrets (tokens, passwords, codes, personal data)
-- log only:
-  - booleans/branch decisions
-  - status codes and operation names
-  - hashed or truncated IDs if needed (e.g., last 4 chars)
-- ensure logs can be disabled or are appropriate for production environments
-
-### 6) Tests are part of the refactor
-Minimum expectations:
-- unit tests for pure logic/state transitions/mappers
-- regression tests for the bug or failure mode motivating the refactor
-- coverage for:
-  - success path
-  - failure path
-  - concurrency/race behavior when applicable (mutex, retry, idempotency)
-- avoid brittle tests; prefer deterministic inputs/outputs and stable assertions
-
-### 7) Idempotency and re-entrancy for callbacks
-For events that can repeat (callbacks, deep links, webhooks, background resume):
-- handle duplicates safely
-- validate inputs before side effects
-- operations should be safe to retry without corrupting state
-
-### 8) Backwards compatibility and migration safety
-- Use versioning or feature flags for behavior changes that might break existing users.
-- Provide migration steps (data migrations, config updates) in a single place.
-- If data shape changes:
-  - define transitional support window
-  - ensure rollback strategy (or non-destructive migrations)
-
-### 9) Performance and resource safety
-- Avoid adding disk/network reads on hot paths (e.g., per-request storage reads).
-- Prefer caching with explicit invalidation when correctness requires it.
-- Ensure retries are bounded (max 1 retry unless specified) and do not create loops.
-
-### 10) PR hygiene (reviewable output)
-- Prefer small, coherent commits with clear messages.
-- Avoid reordering code blocks unless necessary.
-- Include PR notes:
-  - What changed
-  - Why
-  - How to test
-  - Flags/migration steps
-  - Rollback plan (if relevant)
-
-## Quick refactor checklist
 - [ ] Single source of truth after refactor
-- [ ] No stale in-memory state alongside persisted state (unless intentionally synchronized)
-- [ ] No competing interceptors/validators/plugins that overwrite each other
-- [ ] Duplicate events/callbacks are handled idempotently
-- [ ] Failure modes are explicit and do not cause silent data loss/logouts
-- [ ] Tests cover the motivating regression and key edge cases
-- [ ] Clear migration/flag/rollback notes included
+- [ ] No stale in-memory state alongside persisted state (unless intentionally synced)
+- [ ] No competing interceptors/validators/plugins overwriting each other
+- [ ] Duplicate events/callbacks handled idempotently
+- [ ] Explicit failure modes—no silent data loss or unintended logouts
+- [ ] Tests cover motivating regression and key edge cases
+- [ ] Migration/flag/rollback notes included

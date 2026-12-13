@@ -1,6 +1,6 @@
 ---
 name: gradle-best-practices
-description: "Audit a Gradle project against the official Gradle best practices, report findings, and propose code changes to bring the build into compliance. Use this skill whenever the user wants to check, audit, lint, review, or validate a Gradle build — and also when they want to apply, adopt, fix, or enforce best practices. Trigger on phrases like 'check my build', 'audit gradle', 'best practices review', 'any issues with my build?', 'gradle health check', 'lint my build files', 'is my gradle setup correct?', 'apply gradle best practices', 'fix my build to follow best practices', 'make my build follow best practices', 'modernize my build', or simply 'check best practices'. Also trigger when the user asks about Gradle build quality concerns such as dependency management, build performance, build structure, or task wiring."
+description: "Audit a Gradle project against official Gradle best practices, report findings, and propose or apply fixes. Trigger on 'check/audit/lint/review/validate/modernize my Gradle build', 'gradle health check', 'apply/fix Gradle best practices', or Gradle dependency, performance, structure, or task-wiring questions."
 license: Apache-2.0
 metadata:
   author: gradle
@@ -13,93 +13,60 @@ metadata:
 
 # Gradle Best Practices
 
-Audit a project against the official Gradle best practices, produce a structured findings report, and propose concrete code changes to fix the issues. Checks and fixes cover build scripts (`*.gradle.kts`, `*.gradle`), settings files, `gradle.properties`, the wrapper config, the version catalog, and Java/Kotlin/Groovy source under `buildSrc/` and `build-logic/`.
+Audit Gradle builds (`*.gradle(.kts)`, settings, `gradle.properties`, wrapper config, version catalog, `buildSrc/`/`build-logic/`) against the bundled catalog under `references/`. Read from disk only; never fetch from the network.
 
-**The best-practices catalog ships with this skill, pre-digested, under `references/`.** Read it from disk. Do not fetch anything from the network at run time.
+## Catalog layers (load minimally)
 
-## Sources of truth
+- `references/detection.md` — entry anatomy, cross-file checks, symptom index (read once in Step 3).
+- `references/<category>.md` — 7 files (`general.md`, `structuring-builds.md`, `dependencies.md`, `tasks.md`, `performance.md`, `security.md`, `testing.md`) with title, anchor, severity, `When:`, `Detect`, and `Fix:`. Read only categories selected in Step 2.
+- `references/fixes/<anchor>.md` — 48 optional deep-dives (`Rule`, `Fix`, Kotlin DSL `Don't`/`Do`). Open one at a time **only** in Step 6 when `Fix:` is insufficient.
 
-The catalog is layered so that each run reads only the layer it needs. **Read no more of it than the steps below tell you to** — every `Read` result stays in context and is re-sent on every later turn, so a file read once costs tokens on every turn after it.
-
-- **`references/detection.md`** — how to read an entry, plus the symptom index. Read once, in Step 3.
-- **`references/<category>.md`** — one file per category, holding each entry's title, anchor, severity band, precondition, detection recipe, and a one-line fix summary. Terse by design: this is the layer you read to *decide*, and it carries everything needed to write a finding — including its **Fix:** line. Read only the ones Step 2 selects. Seven files: `general.md`, `structuring-builds.md`, `dependencies.md`, `tasks.md`, `performance.md`, `security.md`, `testing.md`.
-- **`references/fixes/<anchor>.md`** — one file per practice: the rule, the fix in full, and for most entries the documentation's own `Don't`/`Do` pair in Kotlin DSL. Optional depth, never a required layer. Read one **only when the category entry's `Fix:` line is not enough to make the change**, and then one at a time as you reach each fix — never up front. There are 48; loading them speculatively wastes context for no gain.
-- **`references/index.md`** — provenance only: the capture date, the source URLs, and the full 48-entry listing used to regenerate the catalog. **Never read it at run time.** Everything a run needs from it is already here; it costs ~7,400 characters and a turn for nothing.
-
-The direct link for any best practice is `https://docs.gradle.org/current/userguide/best_practices_<category>.html#<anchor>`. The URL segment is the category file's name with dashes as underscores, so `structuring-builds.md` → `best_practices_structuring_builds.html`. Cite those URLs so the reader can follow up — but read the bundled file, never fetch it. A handful of the newest anchors do not resolve on `current` yet; for those, cite `https://docs.gradle.org/nightly/userguide/…` instead.
+Doc URL: `https://docs.gradle.org/current/userguide/best_practices_<category>.html#<anchor>` (dashes → underscores, e.g. `structuring-builds` → `best_practices_structuring_builds.html`). For the 3 Gradle 9.8+ nightly anchors (`obtain_loggers_via_logging_get_logger`, `favor_collection_properties`, `build-published-artifacts-securely`), use `https://docs.gradle.org/nightly/userguide/…`.
 
 ## Modes
 
-- **Audit mode** (default — "check my build", "audit gradle", "are there issues?"): run Steps 1–5 and stop after presenting the report. Then offer to apply fixes in Step 6.
-- **Apply mode** ("apply best practices", "fix my build", "modernize my build"): run Steps 1–5 to gather findings, briefly summarize them, and proceed directly into Step 6 — proposing fixes for the highest-priority items first.
+- **Audit (default — strictly read-only):** ("check/audit my build", "any issues?") Run Steps 1–5, present report, offer fixes. Never modify files without explicit user approval, even in unattended/single-turn runs.
+- **Apply:** ("apply best practices", "fix/modernize my build") Run Steps 1–5, summarize findings, execute Step 6 (straightforward/source fixes directly; structural rewrites require explicit confirmation).
 
-## Never block on a question
+## Step 1: Discover files
 
-If no reply can reach you — an automated or single-turn run that ends before anyone could answer — treat every "ask the user" or "get confirmation" step in this skill as: choose the recommended option, record the decision and its rationale in the report, and continue. Never end the session waiting for input. For structural fixes, write the plan into the report instead of asking, then execute it.
+Glob and read contents:
+- `**/settings.gradle{,.kts}`, `**/build.gradle{,.kts}`, `**/*.gradle{,.kts}`
+- `**/gradle.properties`, `**/gradle/wrapper/gradle-wrapper.properties`, `**/gradle/libs.versions.toml`
+- `**/buildSrc/**/*.{kt,kts,groovy,java}`, `**/build-logic/**/*.{kt,kts,groovy,java}`
 
-## Step 1: Discover the project's Gradle files
+If none found, report not a Gradle project and stop.
 
-Find Gradle-related files in the project by glob pattern:
+## Step 2: Select categories
 
-| Pattern | Purpose |
-|---------|---------|
-| `**/settings.gradle.kts`, `**/settings.gradle` | Settings files |
-| `**/build.gradle.kts`, `**/build.gradle` | Build scripts (root + subprojects) |
-| `**/gradle.properties` | Properties files (root + subprojects) |
-| `**/gradle/wrapper/gradle-wrapper.properties` | Wrapper config |
-| `**/gradle/libs.versions.toml` | Version catalog |
-| `**/buildSrc/**/*.{kt,kts,groovy,java}` | buildSrc sources (including `src/main/`) |
-| `**/build-logic/**/*.{kt,kts,groovy,java}` | build-logic sources (including `src/main/`) |
-| `**/*.gradle.kts`, `**/*.gradle` | Convention plugins and other Gradle scripts |
+Read only categories whose precondition holds (count skipped ones as *not applicable* and state why; if any file is missing/unreadable, report and stop — never fall back to memory or web):
 
-Read each discovered file — the checks depend on contents, not just existence.
-
-If no Gradle files are found at all, tell the user this doesn't appear to be a Gradle project and stop.
-
-## Step 2: Read only the category files this project can violate
-
-Triage first, from what Step 1 found. Read a category file only if its precondition is met:
-
-| Category file | Read it when |
+| Category | Read when |
 |---|---|
-| `general.md` | Always — every Gradle build. |
-| `performance.md` | Always — every Gradle build. |
-| `dependencies.md` | Any `dependencies {}` block, any `repositories {}` block, or a version catalog exists. |
-| `structuring-builds.md` | More than one project, or source files present anywhere, or `buildSrc/` exists, or `include(` appears in settings. |
-| `tasks.md` | The build registers or configures a task, or `buildSrc/` / `build-logic/` holds task or plugin source. Skip entirely when none of those exist. |
-| `security.md` | A wrapper exists (`gradle/wrapper/gradle-wrapper.properties`), or the build produces archives (`jar`, `war`, any `AbstractArchiveTask`). |
-| `testing.md` | The project defines a custom task type or plugin. Skip for a build that only consumes plugins. |
+| `general.md`, `performance.md` | Always |
+| `dependencies.md` | Any `dependencies {}`, `repositories {}`, or version catalog |
+| `structuring-builds.md` | >1 project, source files present, `buildSrc/`, or `include(` in settings |
+| `tasks.md` | Registers/configures tasks, or task/plugin source in `buildSrc/`/`build-logic/` |
+| `security.md` | Wrapper exists (`gradle-wrapper.properties`) or produces archives (`jar`/`war`/`AbstractArchiveTask`) |
+| `testing.md` | Defines a custom task type or plugin (skip if only consuming plugins) |
 
-A category you skip is a legitimate *not applicable* — count its entries and say which categories you skipped and why, rather than silently dropping them.
+## Step 3: Load detection contract
 
-If a category file is missing or unreadable, say so and stop — do not fall back to memorized best practices or to fetching the docs.
+**Read `references/detection.md` now.** Follow its fixed recipes, cross-file checks, and symptom index without re-deriving checks.
 
-## Step 3: Take each entry's detection approach from the catalog
+## Step 4: Check project
 
-**Read `references/detection.md` now.** It holds the anatomy of a catalog entry
-(`When:` / `Detect` / severity / `Fix:`), the rule that a recipe's listed tokens
-are examples rather than a closed set, the four entries that can only be decided
-by comparing files against each other, and the symptom index mapping build-script
-tokens to entries. It replaces re-deriving any check yourself.
+Record per finding: title, anchor URL, file(s):line(s), one-sentence issue, severity, and the category's `Fix:` line (do not open `references/fixes/` during audit). Violations are non-exclusive — one line can violate multiple practices (e.g. `dependsOn 'foo'` violates both `dont_hardcode_task_names` and `avoid_depends_on`); report each separately.
 
-## Step 4: Check the project
+## Step 5: Present report
 
-Record each finding with: best practice title, anchor URL, file(s) and line(s) where the violation appears, a one-sentence description, and the severity band. The category entry's `Fix:` line is the report's **Fix:** line — a run that reports findings without opening a single file under `references/fixes/` is working as intended.
+If clean, emit **No issues found.** and stop. Otherwise:
 
-Violations are not mutually exclusive: one line can violate several practices at once, and matching a line to one practice does not exhaust it. Example: `dependsOn 'listMaintainedCars'` between two tasks with actions violates both *Don't hardcode task names* (the string) and *Avoid dependsOn* (the coupling) — fixing the string form to `dependsOn someTaskProvider` resolves the first and leaves the second. Record one finding per violated practice, even when findings share a line.
-
-## Step 5: Present the report
-
-If no issues were found, emit a single line: **No issues found.** Then stop.
-
-Otherwise:
-
-```
+```markdown
 # Gradle Best Practices Audit
 
-Catalog: bundled with this skill — captured [catalog_captured], Gradle [catalog_gradle_version]
-Best practices evaluated: N
-Best practices not applicable: N
+Catalog: bundled — captured [catalog_captured], Gradle [catalog_gradle_version]
+Best practices evaluated: N | Not applicable: N
 
 ## Summary
 | Priority | Count |
@@ -109,35 +76,26 @@ Best practices not applicable: N
 | Recommendation | N |
 
 ## Issues
-
 ### [Category]
-
-**[Best Practice Title]** — [High / Medium / Recommendation]
-- **Where:** file.gradle.kts:12, other-file.gradle.kts:5
-- **Issue:** What's wrong, concretely.
-- **Fix:** What to change.
+**[Title]** — [High / Medium / Recommendation]
+- **Where:** file.gradle.kts:12
+- **Issue:** Concrete problem.
+- **Fix:** Concrete change.
 - **Reference:** https://docs.gradle.org/current/userguide/best_practices_<category>.html#<anchor>
 ```
 
-### Optional: HTML report
-
-If the user asks for an HTML report (sortable by priority/location with clickable links), offer to write one to `build/reports/best-practices-audit.html` instead of (or in addition to) the markdown report.
+If requested, offer an HTML report at `build/reports/best-practices-audit.html`.
 
 ## Step 6: Apply fixes
 
-In Audit mode, ask: "Would you like me to apply any of these fixes? I can propose code changes to your build scripts, settings, properties, version catalog, and source under `buildSrc/` / `build-logic/`." If no reply can come (see "Never block on a question"), apply the fixes without asking.
+- **Audit mode:** stop after Step 5 and ask: *"Would you like me to apply any of these fixes? I can propose code changes to your build scripts, settings, properties, version catalog, and `buildSrc/` / `build-logic/` sources."* Do **not** edit without confirmation.
+- **Apply mode:** work High → Medium → Recommendation, grouping related edits (e.g. all `repositories {}` moves).
 
-In Apply mode, skip the question and proceed directly.
-
-When applying fixes:
-- In a `references/fixes/` file, the **Don't** block is the shape to match and the **Do** block the shape to write. Long blocks are excerpted around the lines that actually differ, with `// ...` marking the elision; copy the shape, not the surrounding scaffolding. Open one when the category entry's `Fix:` line leaves the change ambiguous, or when you want the documentation's exact `Do` shape rather than your own phrasing. If the fix is unambiguous, apply it and move on.
-
-  Five entries (`modularize_builds`, `no_source_in_root`, `favor_composite_builds`, `use_convention_plugins`, `test_custom_types_with_testkit`) carry no `Don't`/`Do` pair, because the documentation's example is a whole-project layout; their `Fix` prose is the specification, so consult those when touching project structure.
-- Start with the highest-priority issues. Group related fixes (e.g., all `repositories {}` blocks moved at once).
-- For **straightforward fixes** (adding `org.gradle.caching=true`, renaming `-all.zip` to `-bin.zip`, adding `rootProject.name`, swapping `apply plugin:` for the `plugins {}` block, adding `group`/`description` to a task, replacing `.get()` with `.map { }`), edit the file in place and show the diff.
-- For **source-level fixes** in `buildSrc/` or `build-logic/` (replacing `PathSensitivity.ABSOLUTE`, removing `project.` access inside `@TaskAction`, adding `attributes { }` to consumable configurations), apply the edit and re-read the file to confirm it still compiles.
-- For **structural fixes** (migrating `buildSrc/` to `build-logic/`, modularizing a project, converting Groovy DSL to Kotlin DSL, extracting convention plugins from duplication), describe the plan first, get user confirmation — or, unattended, record the plan and proceed without it — then apply incrementally with a checkpoint after each step.
-- After each fix, confirm the change resolved the issue by re-running that entry's `Detect` line against the changed tree — not by re-reading your own edit. The two differ more often than they should: a file emptied but not deleted, a provider un-`get()`-ed but handed to an API that stringifies it. **A successful build is not confirmation.** Both of those compile and pass `./gradlew build` while leaving the practice violated, so where a fix changes a *value* rather than a declaration, check the value that actually reaches the consumer. If a fix uncovers a related issue (e.g., moving repositories to settings reveals that `FAIL_ON_PROJECT_REPOS` should be set), surface that as a follow-up.
-- **Before recording any finding as unfixable, re-read the entry's `Fix:` line to the end.** Several carry more than one route, chosen by a condition — `avoid_depends_on` branches on whether an artifact flows between the tasks; `avoid_provider_get_outside_task_action` branches on the receiving parameter's type. "This can't be fixed without changing behavior" almost always means the first route was tried, found inapplicable, and the rest of the line went unread. An entry is genuinely unfixable only when every route it names has been tried and the reason each failed is recorded.
-- After fixing a line, re-check it against the remaining findings and the full catalog: a fix for one facet often leaves a co-located violation intact, or introduces a new one.
-- If the user declines a fix, leave it as-is and move on.
+Rules:
+- Open `references/fixes/<anchor>.md` only when `Fix:` is ambiguous or you need the `Don't`/`Do` shape (copy the differing shape, not surrounding scaffolding). Five entries (`modularize_builds`, `no_source_in_root`, `favor_composite_builds`, `use_convention_plugins`, `test_custom_types_with_testkit`) use prose specs instead of `Don't`/`Do`.
+- **Straightforward fixes** (`org.gradle.caching=true`, `-bin.zip`, `rootProject.name`, `plugins {}`, task `group`/`description`, `.map {}`): edit in place and show diff.
+- **Source fixes** (`buildSrc/`/`build-logic/`: `PathSensitivity`, removing `project.` in `@TaskAction`, config `attributes {}`): edit and re-read to confirm compilability.
+- **Structural rewrites** (`buildSrc/` → `build-logic/`, modularization, Groovy → Kotlin DSL, convention plugins): present the plan and require **explicit user confirmation** before applying incrementally with checkpoints. If unattended/single-turn, output the structural plan without executing it.
+- **Confirm via `Detect`, not just a green build:** re-run the entry's `Detect` check on the changed tree (emptied subproject `gradle.properties` or stringified providers still pass `./gradlew build`). Surface follow-ups (e.g. `FAIL_ON_PROJECT_REPOS`).
+- **Read `Fix:` to the end before marking unfixable:** multi-branch fixes (`avoid_depends_on`, `avoid_provider_get_outside_task_action`) require checking every branch and recording why each failed.
+- Re-check modified lines for co-located or newly introduced issues. Respect declined fixes.

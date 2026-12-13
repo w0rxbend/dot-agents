@@ -1,15 +1,9 @@
-# Validate the Gradle Distribution SHA-256 Checksum
-`validate_gradle_checksum`
+# Validate the Gradle Distribution SHA-256 Checksum (`validate_gradle_checksum`)
 
-**Rule:** Set `distributionSha256Sum` in `gradle-wrapper.properties` so the downloaded distribution's integrity is verified.
+**Rule:** Pin `distributionSha256Sum` in `gradle/wrapper/gradle-wrapper.properties` so Gradle verifies the downloaded distribution.
 
----
-
-- **Fix:** Add the published checksum for the exact distribution named in `distributionUrl`:
-
-  ```properties
-  distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.0-bin.zip
-  distributionSha256Sum=<sha256 from gradle.org/release-checksums>
-  ```
-
-  The checksum is specific to the `-bin`/`-all` variant and the version — do not carry one over when either changes. If the correct checksum cannot be obtained during this session, report the finding and the exact value needed rather than inventing one.
+**Fix:** Set the published checksum matching the exact version and `-bin`/`-all` variant in `distributionUrl` (never invent or carry over an old checksum; report the exact needed value if unavailable offline):
+```properties
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.0-bin.zip
+distributionSha256Sum=<sha256 from gradle.org/release-checksums>
+```

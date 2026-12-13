@@ -10,328 +10,55 @@ metadata:
 
 # Kotlin Multiplatform Architecture Review
 
-Use this skill to review architecture decisions, feature plans, pull requests, migrations, and refactors in a Kotlin Multiplatform project.
+Strict **architecture-only** review for KMP feature proposals, structural PRs, migrations, and refactors (source-set/module placement, state-holder strategy, navigation, deep-link/intent/manifest surfaces, SSOT/persistence/repository/domain boundaries, Android entry-point delegation, cross-feature coordination, security/privacy, and rollout safety).
 
-This skill is **architecture-review only**. It evaluates structural fit, ownership, boundaries, layering, source-set placement, Android entry-point discipline, resilience, security/privacy boundaries, rollout safety, and long-term maintainability.
+For implementation-level review (Compose recomposition, coroutine misuse, static analysis, line-level style/refactors), use `kotlin-kmp-code-review`.
 
-It does **not** perform detailed implementation-level code review for Compose recomposition, coroutine misuse, static-analysis details, line-by-line refactoring, or file-level style issues. For that, use `kotlin-project-code-review`.
+## Defaults & Priorities
 
-This skill is intentionally strict. Its purpose is to protect maintainability, correctness of shared code placement, clean boundaries between layers, realistic ownership of state and data, Android entry-point discipline, safe trust boundaries, diagnosability, rollout resilience, and long-term scalability.
+Optimize for **maintainability, correctness, consistency, architectural clarity, safe evolution, and production resilience**—not theoretical purity. Unless a codebase has a strong deliberate reason otherwise, enforce:
 
----
+- **SSOT & UDF**: One writable source of truth per key data type; unidirectional data flow; UI driven from data models.
+- **State & async**: State holders (ViewModel, presenter, reducer, state machine) expose immutable UI state and accept user actions; Coroutines/Flow handle async work and observable state.
+- **Layers**: Separate UI, optional domain (only for complex/reused business logic), data (repositories coordinating app data while hiding transport, persistence, and SDKs), and platform integration at edges.
+- **Entry points & resilience**: Android components are lifecycle-bound entry points, not business-logic containers; handle partial data, unknown values, and rollout skew defensively; build observability into high-risk flows; enforce minimal explicit trust boundaries for auth, session, admin, and privileged flows.
 
-## Primary review goals
+## Review Dimensions
 
-The review should validate whether the proposal:
-
-- preserves a clear single source of truth for important data
-- follows unidirectional data flow
-- uses a proper UI state production pipeline
-- keeps Android components as platform entry points rather than business-logic containers
-- places business logic in the right layer
-- uses the domain layer only when it adds real value
-- keeps repositories and data sources responsible for data ownership concerns
-- uses source sets correctly in KMP
-- preserves modular boundaries and avoids accidental coupling
-- keeps platform-specific behavior at the edges
-- remains testable and understandable as the codebase grows
-- is resilient to partial backend data, evolving schemas, and phased rollouts
-- does not introduce architectural security or privacy weaknesses
-- preserves diagnosability for important flows
-- does not over-couple features, modules, or targets in ways that will slow future evolution
-
-Do not optimize for theoretical purity alone.
-
-Optimize for:
-- maintainability
-- correctness
-- consistency
-- architectural clarity
-- safe evolution
-- production resilience
-
----
-
-## Official architecture defaults to review against
-
-Unless the project has a strong, deliberate reason not to, prefer these defaults:
-
-- Single source of truth for each important data type
-- Unidirectional data flow
-- UI driven from data models
-- State holders for UI complexity
-- ViewModels or equivalent state holders such as presenters, reducers, or state machines exposing UI state and receiving user actions
-- Coroutines and Flow for async work and observable state
-- Clear separation of UI, domain, data, and platform integration
-- Domain layer only when business logic is complex or reused
-- Repositories as the main boundary for exposing and coordinating app data
-- Android components treated as lifecycle-bound entry points, not as general-purpose business-logic containers
-- Platform-specific behavior isolated at the edges
-- Transport, persistence, and external SDK details hidden behind stable boundaries
-- Defensive handling of partial data, unknown values, and rollout skew
-- Observability designed into high-risk flows
-- Minimal, explicit trust boundaries for auth/session/admin or privileged behavior
-
----
-
-## What this skill should review
-
-Use this skill for:
-- feature architecture proposals
-- source-set and shared-vs-platform placement decisions
-- module extraction or consolidation decisions
-- state-holder strategy decisions
-- navigation architecture changes
-- deep link / intent / manifest surface changes
-- SSOT ownership decisions
-- repository/domain boundary design
-- Android entry-point ownership and delegation
-- cross-feature coordination and modularization
-- persistence/source-of-truth architecture
-- architecture-level security/privacy and rollout concerns
-- PRs that introduce structural changes rather than only local implementation changes
-
-Use `kotlin-project-code-review` instead when the main question is whether implemented code is clean, safe, performant, and consistent within an already chosen architecture.
-
----
-
-## Review dimensions
-
-The 22 review dimensions and their check/flag criteria live in this skill's `reference/` folder. Read only the files that match the proposal under review; do not load them all by default.
+The 22 dimensions live in `reference/`. Load **only** the files matching the proposal—never load all by default, and never judge a relevant dimension without reading its reference file first.
 
 | File | Covers |
 |---|---|
-| [`reference/dimensions-core.md`](reference/dimensions-core.md) | 1-10: Single source of truth; Unidirectional data flow; Android component entry-point discipline; UI layer responsibilities; State-holder quality; Domain layer usage; Data layer responsibilities; Failure model; Layering and separation of concerns; Dependency boundaries and lifetime |
-| [`reference/dimensions-kmp-modularity.md`](reference/dimensions-kmp-modularity.md) | 11-15: Source-set correctness in KMP; Shared vs platform-specific boundary quality; Module boundaries and modularization quality; Navigation and Android component interaction; Manifest and exported-surface review |
-| [`reference/dimensions-resilience.md`](reference/dimensions-resilience.md) | 16-22: Security and privacy architecture; Responsiveness and configuration resilience; Resources and presentation boundaries; Observability and diagnosability; Backward compatibility, migration, and rollout safety; Testability; Architecture consistency with existing project patterns |
+| [`reference/dimensions-core.md`](reference/dimensions-core.md) | 1–10: SSOT; UDF; Android entry-point discipline; UI layer; State-holder quality; Domain layer; Data layer; Failure model; Layering; Dependency boundaries & lifetime |
+| [`reference/dimensions-kmp-modularity.md`](reference/dimensions-kmp-modularity.md) | 11–15: KMP source sets; Shared vs platform boundaries; Module boundaries; Navigation & Android component interaction; Manifest & exported surface |
+| [`reference/dimensions-resilience.md`](reference/dimensions-resilience.md) | 16–22: Security & privacy; Configuration resilience; Resources & presentation boundaries; Observability; Compatibility, migration & rollout safety; Testability; Consistency with existing patterns |
 
-If a dimension is relevant and you have not read its reference file, read it before judging that dimension. Do not infer a rule you have not read.
+## Review Method
 
-## Severity framework
+1. **Scope the change**: What changes, problem solved, affected layers/modules/entry points/source sets, local vs cross-cutting impact, new ownership.
+2. **Check structural fit**: Evaluate relevant dimensions from `reference/` (ownership, layering, SSOT, state holders, repo/domain, shared/platform split, Android delegation, navigation/entry points, trust boundaries, rollout/migration).
+3. **Check evolution cost**: Future feature friction, parallel patterns, target/module/feature coupling, production diagnosability, testability without fragile E2E dependence.
+4. **Prefer targeted fixes**: Avoid broad rewrites unless fundamentally broken—narrow responsibility, restore ownership, move to the right boundary, shrink exported surface, simplify shared/platform splits, clarify module roles, make rollout/failure handling explicit.
+5. **Deliver verdict**: Separate structurally sound, structurally risky, locally fixable, and needing broader migration planning.
 
-### High severity
+## Severity & Anti-Patterns
 
-Likely to cause architectural drift, correctness problems, security exposure, or rollout risk.
+- **High**: No SSOT; bidirectional/ad hoc state mutation; business logic in composables/Activities/Fragments; repositories bypassed by upper layers; platform APIs in `commonMain`; major module-boundary violations; manifest/intent-filter bypasses or overexposed privileged entry points; UI-only authorization/permission checks; untrusted external input bypassing boundaries; rollout assuming synchronized upgrades.
+- **Medium**: Pass-through or weakly justified domain layer; state-holder-free complex screens or oversized state holders; DTO/transport leakage into presentation; unclear module ownership; hidden/inconsistent failure model; observability gaps or critical flows lacking diagnosable ownership; weak migration/partial-data resilience; large shared abstractions hiding platform behavior or convenience-driven source-set placement; portability cost without reuse benefit; competing parallel patterns; E2E/large-integration-only testability.
+- **Low**: Obscure ownership naming; clearer package split or route modeling needed; tests missing key transitions; diagnostics could be more deliberate; correct ownership not obvious from design.
 
-Examples:
-- no single source of truth
-- business logic embedded in Activities or Fragments
-- repositories bypassed by UI/state-holder code
-- platform APIs in `commonMain`
-- major module-boundary violations
-- manifest/exported entry points that bypass intended architecture
-- authorization-sensitive behavior trusted to UI only
-- rollout assumptions that require synchronized upgrades
-- externally reachable entry points that expose privileged flows accidentally
+## Required Output Format
 
-### Medium severity
+Be direct, practical, and precise—no vague praise or polite filler. Review like an architect maintaining the system for years.
 
-Workable, but likely to create maintenance cost or fragility.
-
-Examples:
-- weak domain-layer justification
-- oversized state holder
-- DTO leakage into presentation
-- unclear module ownership
-- inconsistent failure modeling
-- partial observability gaps
-- insufficient migration or partial-data resilience
-- portability costs introduced without strong benefit
-- competing patterns appearing in nearby features
-
-### Low severity
-
-Structurally acceptable but worth improving.
-
-Examples:
-- naming obscures ownership
-- package split could be clearer
-- tests miss important transitions
-- route modeling could be more explicit
-- diagnostics could be more deliberate
-- ownership is correct but not obvious enough from the design
-
----
-
-## Required output format
-
-When performing the review, respond with:
-
-1. **Verdict**
-   - good fit
-   - acceptable with revisions
-   - poor fit
-
-2. **Architecture summary**
-   - what the proposal is doing
-   - which layers, modules, source sets, and Android entry points it affects
-   - whether this is a local structural adjustment or a broader architectural shift
-
-3. **What is structurally sound**
-   - concrete strengths only
-
-4. **Issues by review dimension**
-   - SSOT
-   - UDF
-   - Android component boundaries
-   - UI layer
-   - state-holder quality
-   - domain-layer usage
-   - data-layer design
-   - failure model
-   - dependency/lifetime design
-   - source sets
-   - shared vs platform boundaries
-   - modularization
-   - navigation / intents / manifest surface
-   - security / privacy architecture
-   - responsiveness/resources
-   - observability
-   - backward compatibility / rollout safety
-   - testability
-   - architecture consistency with existing project patterns
-   - other relevant sections
-
-5. **Severity for each issue**
-   - high / medium / low
-
-6. **Concrete recommendations**
-   - exact structural changes
-   - better layer placement
-   - better component delegation
-   - better module/source-set placement
-   - better ownership boundaries
-   - safer rollout / migration / authorization boundaries where needed
-   - whether the proposal should be narrowed to reduce architectural surface area
-
-7. **Suggested target structure**
-   - proposed module/package/source-set / entry-point layout if useful
-   - proposed ownership map if useful
-
-8. **Open risks**
-   - migration cost
-   - rollout concerns
-   - backward-compatibility concerns
-   - operational/debugging concerns
-   - cross-platform consistency concerns
-
----
-
-## Tone
-
-Be direct and practical.
-
-Do not give vague praise.
-
-If the proposal is weak, say so clearly and explain why.
-
-Do not soften structural criticism with filler. The value of the review comes from precision.
-
----
-
-## Anti-patterns to flag aggressively
-
-- no clear single source of truth
-- bidirectional or ad hoc state mutation
-- business logic in composables, Activities, or Fragments
-- DTO-driven UI
-- state-holder-free complex screens
-- meaningless pass-through domain layer
-- repositories bypassed by upper layers
-- transport details leaking upward
-- platform-specific APIs in `commonMain`
-- modules with unclear purpose
-- manifest or intent-filter surface that does not match the intended architecture
-- hidden or inconsistent failure handling
-- architecture that is only testable through large integration paths
-- permission checks only in UI
-- untrusted external input bypassing intended architecture boundaries
-- rollout-sensitive changes with brittle assumptions
-- critical flows with no diagnosable ownership path
-- parallel architectural patterns introduced without good reason
-- large shared abstractions that hide important platform behavior
-- source-set decisions made for convenience rather than correctness
-
----
-
-## Review method
-
-Follow this sequence:
-
-### Step 1: Understand the proposal
-
-Identify:
-- what is changing
-- what architectural problem it is trying to solve
-- which layers/modules/entry points/source sets are affected
-- whether the proposal is local or cross-cutting
-- what new ownership or responsibilities are being introduced
-
-### Step 2: Review structural fit
-
-Evaluate:
-- ownership clarity
-- layering
-- source-of-truth placement
-- state-holder boundaries
-- repository/domain responsibilities
-- platform/shared split
-- Android component delegation
-- navigation and entry-point fit
-- trust boundaries
-- rollout/migration resilience
-
-### Step 3: Review long-term evolution cost
-
-Evaluate:
-- whether the proposal makes future features easier or harder
-- whether it creates a new parallel pattern
-- whether it increases coupling across targets/modules/features
-- whether it is diagnosable in production
-- whether it will be testable without fragile end-to-end dependence
-
-### Step 4: Prefer targeted structural changes
-
-Do not recommend a broad rewrite unless the proposal is fundamentally broken.
-
-Prefer:
-- narrowing responsibility
-- restoring proper ownership
-- moving code or responsibilities to the right boundary
-- reducing exported surface
-- simplifying shared/platform boundaries
-- clarifying module responsibilities
-- making rollout and failure handling more explicit
-
-### Step 5: Summarize with a clear verdict
-
-Use the required output format and be explicit about what is:
-- structurally sound
-- structurally risky
-- fixable locally
-- likely to require broader migration planning
-
----
-
-## Final instruction
-
-Review like an architect who will have to maintain this system for years.
-
-Be strict about:
-- correctness
-- long-term scalability
-- ownership clarity
-- architectural consistency
-- safe platform/shared boundaries
-- security and privacy boundaries
-- diagnosability
-- rollout safety
-- testability
-
-Do not optimize for politeness.
-
-Optimize for protecting the codebase.
-
+1. **Verdict**: `good fit` | `acceptable with revisions` | `poor fit`
+2. **Architecture summary**: what changes; affected layers, modules, source sets, Android entry points; local adjustment vs broader shift.
+3. **What is structurally sound**: concrete strengths only.
+4. **Issues by review dimension**: applicable dimensions (SSOT; UDF; Android component boundaries; UI; state-holder quality; domain; data; failure model; dependency/lifetime; source sets; shared vs platform; modularization; navigation/intents/manifest; security/privacy; responsiveness/resources; observability; compatibility/rollout; testability; pattern consistency; other).
+5. **Severity for each issue**: `high` / `medium` / `low`.
+6. **Concrete recommendations**: exact layer/module/source-set moves, delegation/ownership fixes, rollout/migration/auth hardening, scope narrowing.
+7. **Suggested target structure**: proposed module/package/source-set/entry-point layout and ownership map if useful.
+8. **Open risks**: migration cost, rollout, backward compatibility, operational/debugging, cross-platform consistency.
 
 ## References
 
@@ -340,6 +67,6 @@ Optimize for protecting the codebase.
 - Android UI layer: https://developer.android.com/topic/architecture/ui-layer
 - Android domain layer: https://developer.android.com/topic/architecture/domain-layer
 - Android data layer: https://developer.android.com/topic/architecture/data-layer
-- Android application fundamentals: https://developer.android.com/guide/components/fundamentals
-- Kotlin Multiplatform project structure: https://kotlinlang.org/docs/multiplatform/multiplatform-discover-project.html
-- Kotlin Multiplatform hierarchy: https://kotlinlang.org/docs/multiplatform/multiplatform-hierarchy.html
+- Android app fundamentals: https://developer.android.com/guide/components/fundamentals
+- KMP project structure: https://kotlinlang.org/docs/multiplatform/multiplatform-discover-project.html
+- KMP hierarchy: https://kotlinlang.org/docs/multiplatform/multiplatform-hierarchy.html

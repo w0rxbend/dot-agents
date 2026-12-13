@@ -1,29 +1,21 @@
-# Prefer the `-bin` Gradle Distribution
-`prefer_bin_distribution`
+# Prefer the `-bin` Gradle Distribution (`prefer_bin_distribution`)
 
-**Rule:** Prefer the smaller `-bin` distribution over `-all`, which additionally carries sources and documentation.
+**Rule:** Prefer the smaller `-bin` distribution over `-all` (which bundles sources and docs).
 
----
+**Fix:** Re-run `:wrapper` at the **current** version with `--distribution-type=bin` and the matching `-bin` checksum (never hand-edit `gradle-wrapper.properties`, which gets overwritten):
 
-- **Fix:** Re-run the `wrapper` task at the project's **current** version, asking for the `bin` type:
+```sh
+./gradlew wrapper --gradle-version <current> --distribution-type=bin --gradle-distribution-sha256-sum <bin-sha256>
+```
 
-  ```
-  ./gradlew wrapper --gradle-version <the version already in distributionUrl> --distribution-type=bin --gradle-distribution-sha256-sum <sha256 of the -bin zip>
-  ```
+One run suffices when the version does not change (version changes belong to `gradle-wrapper-upgrade`). Always re-pin `distributionSha256Sum` for `-bin` or Gradle fails with `Verification of Gradle distribution failed!`.
 
-  **Do not hand-edit the URL.** `gradle-wrapper.properties` is written by that task, alongside `gradlew`, `gradlew.bat` and `gradle-wrapper.jar`; an edit made by hand is overwritten by the next run without warning.
+**Don't:**
+```properties
+distributionUrl=https\://services.gradle.org/distributions/gradle-<version>-all.zip
+```
 
-  One run is enough here, unlike a version change: the scripts and jar are regenerated from the Gradle the project is already on, which is the version staying put. Keep it that way — changing the type and the version together turns this into an upgrade, which is the `gradle-wrapper-upgrade` skill's job, not this entry's.
-
-  Re-pin the checksum. Each release publishes separate sums for `-bin` and `-all`, so carrying the old one over fails the next build with `Verification of Gradle distribution failed!` (see `validate_gradle_checksum` in `security.md`).
-- **Don't** — the state that triggers this finding:
-
-  ```properties
-  distributionUrl=https\://services.gradle.org/distributions/gradle-<version>-all.zip
-  ```
-
-- **Do** — the state the task leaves behind, with a matching `-bin` checksum:
-
-  ```properties
-  distributionUrl=https\://services.gradle.org/distributions/gradle-<version>-bin.zip
-  ```
+**Do:**
+```properties
+distributionUrl=https\://services.gradle.org/distributions/gradle-<version>-bin.zip
+```
